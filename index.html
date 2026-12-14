@@ -150,9 +150,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     <div class="cta rv">
       <h2>Got something in mind?</h2>
       <p>Send a few lines and we'll reply within one business day.</p>
-      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">
-        <input type="hidden" name="form-name" value="contact">
-        <p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
+      <form id="contact-form" method="POST" action="https://formsubmit.co/agenceblp1@gmail.com">
+        <input type="hidden" name="_cc" value="info@bottomline.marketing">
+        <input type="hidden" name="_subject" value="New message from solutionblp.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <input name="name" placeholder="Your name" autocomplete="name" required>
         <input type="email" name="email" placeholder="Email" autocomplete="email" required>
         <textarea name="message" placeholder="What do you need?"></textarea>
@@ -173,8 +176,8 @@ function chk(){const h=hero.getBoundingClientRect().bottom<80,c=ct.getBoundingCl
 addEventListener('scroll',chk,{passive:true});chk();
 const f=document.getElementById('contact-form');
 f.addEventListener('submit',e=>{e.preventDefault();const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
-fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
-.then(r=>{if(!r.ok)throw 0;f.reset();btn.style.display='none';document.getElementById('form-msg').style.display='block'})
+fetch('https://formsubmit.co/ajax/agenceblp1@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+.then(r=>r.json()).then(d=>{if(d.success!=='true'&&d.success!==true)throw 0;f.reset();btn.style.display='none';document.getElementById('form-msg').style.display='block'})
 .catch(()=>{btn.disabled=false;btn.textContent='Something went wrong, try again'})});
 </script>
 </body>
