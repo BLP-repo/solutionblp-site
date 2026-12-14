@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLP — Bottom-Line Publishing</title>
+<meta name="description" content="Bottom-Line Publishing (BLP) builds websites and software that move the bottom line.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060b;--text:#eef0f6;--muted:#8d93a7;--line:rgba(255,255,255,.09);--grad:linear-gradient(120deg,#6ea0ff,#a78bfa 50%,#f5b94a)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(600px 420px at 12% -5%,rgba(79,124,255,.35),transparent 70%),radial-gradient(560px 420px at 95% 20%,rgba(139,92,246,.28),transparent 70%),radial-gradient(500px 380px at 50% 105%,rgba(200,123,26,.18),transparent 70%)}
+
+header{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 14px}
+nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:9px 10px 9px 22px;border:1px solid var(--line);border-radius:999px;background:rgba(12,14,24,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.logo{font-weight:700;font-size:1.15rem;letter-spacing:.06em}
+.logo i{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border-radius:999px;background:#fff;color:#0a0c14;font-weight:600;font-size:.92rem;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s}
+.pill:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(167,139,250,.45)}
+.pill.lg{padding:15px 30px;font-size:1rem}
+
+.hero{padding:170px 0 110px;text-align:center}
+h1{font-size:clamp(2.4rem,8.5vw,5.6rem);line-height:1.04;letter-spacing:-.035em;font-weight:700;max-width:920px;margin:0 auto}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(1.02rem,2.4vw,1.25rem);color:var(--muted);max-width:560px;margin:26px auto 38px}
+
+section{padding:70px 0}
+.eyebrow{display:block;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#22d3ee;margin-bottom:14px}
+h2{font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.1;letter-spacing:-.025em;margin-bottom:40px}
+
+.work{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.proj{display:block;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:rgba(255,255,255,.03);transition:transform .3s,border-color .3s}
+.proj:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.2)}
+.frame{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#0d1020}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .6s}
+.proj:hover .frame img{transform:scale(1.04)}
+.proj .body{padding:24px 26px 28px}
+.proj small{color:#22d3ee;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.proj h3{font-size:1.4rem;margin:6px 0 8px}
+.proj p{color:var(--muted);font-size:.96rem}
+
+.more{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mini{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:rgba(255,255,255,.03)}
+.mini h3{font-size:1.1rem;margin-bottom:6px}
+.mini p{color:var(--muted);font-size:.92rem}
+
+.about{max-width:680px}
+.about p{color:var(--muted);font-size:1.12rem}
+.about strong{color:var(--text);font-weight:600}
+
+.cta{border:1px solid var(--line);border-radius:30px;padding:60px 28px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.28),transparent 65%),rgba(255,255,255,.03)}
+.cta h2{margin:0 auto 14px;max-width:560px}
+.cta p{color:var(--muted);margin-bottom:30px}
+form{display:grid;gap:12px;max-width:440px;margin:0 auto;text-align:left}
+input,textarea{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(5,6,11,.65);color:#fff;font:inherit;font-size:16px}
+input:focus,textarea:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.2)}
+textarea{min-height:100px;resize:vertical}
+::placeholder{color:#6b7186}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+
+@media(max-width:820px){
+  .work,.more{grid-template-columns:1fr}
+  .hero{padding:130px 0 70px}
+  section{padding:48px 0}
+  h2{margin-bottom:28px}
+  .cta{padding:44px 20px;border-radius:24px}
+  nav .pill{padding:9px 16px;font-size:.88rem}
+  .pill.lg{width:100%}
+}
+
+.sticky-cta{display:none}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(167,139,250,.65)}100%{box-shadow:0 0 0 22px rgba(167,139,250,0)}}
+@media(max-width:820px){
+  .hero{height:100vh;height:100svh;min-height:560px;display:flex;align-items:center;padding:84px 0 40px;overflow:hidden}
+  #work{padding-top:64px}
+  .hero .wrap{width:100%}
+  h1{font-size:clamp(2.9rem,14.5vw,4.4rem);line-height:1;letter-spacing:-.04em;text-align:left}
+  .hero{text-align:left}
+  .sub{font-size:1.2rem;margin:22px 0 34px;color:#b4bacb}
+  .hero .pill.lg{padding:22px 24px;font-size:1.2rem;border-radius:20px;animation:ring 2s infinite}
+  .sticky-cta{display:flex;position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:60;align-items:center;justify-content:center;padding:17px;border-radius:18px;background:#fff;color:#0a0c14;font-weight:700;font-size:1.05rem;box-shadow:0 10px 40px rgba(0,0,0,.55);transform:translateY(140%);transition:transform .35s}
+  .sticky-cta.show{transform:none}
+  footer{padding-bottom:96px}
+}
+@media(max-width:820px) and (max-height:700px){h1{font-size:clamp(2.3rem,11.5vw,3.4rem)}.sub{margin:16px 0 24px;font-size:1.05rem}.hero .pill.lg{padding:18px}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<header>
+  <nav>
+    <a class="logo" href="#top">BL<i>P</i></a>
+    <a class="pill" href="#contact">Start a project</a>
+  </nav>
+</header>
+
+<a class="sticky-cta" id="sticky" href="#contact">Start a project →</a>
+
+<main id="top">
+  <div class="hero"><div class="wrap">
+    <h1 class="rv">We build the digital side of your business that <span class="grad">moves the bottom line.</span></h1>
+    <p class="sub rv">Websites, apps and software, built by the two people you'll actually talk to.</p>
+    <a class="pill lg rv" href="#contact">Start a project →</a>
+  </div></div>
+
+  <section id="work"><div class="wrap">
+    <span class="eyebrow rv">Our work</span>
+    <h2 class="rv">Built for real businesses.</h2>
+    <div class="work">
+      <div class="proj rv">
+        <div class="frame"><img src="img/justice-mediatique.jpg" alt="Justice Médiatique website" loading="lazy"></div>
+        <div class="body"><small>Website</small><h3>Justice Médiatique</h3><p>A bold, modern website that helps people tell their story.</p></div>
+      </div>
+      <div class="proj rv">
+        <div class="frame"><img src="img/sosmaison-dashboard.jpg" alt="SOSMAISON ops center dashboard" loading="lazy"></div>
+        <div class="body"><small>Business software</small><h3>SOSMAISON Ops Center</h3><p>The system that runs our own company: quotes, jobs, payments and customers in one place.</p></div>
+      </div>
+    </div>
+    <div class="more">
+      <div class="mini rv"><h3>Presto Polish</h3><p>Custom software for a metal polishing company.</p></div>
+      <div class="mini rv"><h3>Earned It</h3><p>An iPhone app for better habits and focus.</p></div>
+      <a class="mini rv" href="https://pmboss.app" target="_blank" rel="noopener"><h3>PMBoss</h3><p>A voice-first maintenance app for truckers. pmboss.app</p></a>
+    </div>
+  </div></section>
+
+  <section id="about"><div class="wrap about">
+    <span class="eyebrow rv">About</span>
+    <h2 class="rv">Two partners. One standard.</h2>
+    <p class="rv">BLP is run by <strong>Emrique Gauthier</strong> and <strong>Kurtis Sutton</strong>. We run our own businesses, so we build things that work in the real world, and judge them by one question: does it help your business?</p>
+  </div></section>
+
+  <section id="contact"><div class="wrap">
+    <div class="cta rv">
+      <h2>Got something in mind?</h2>
+      <p>Send a few lines and we'll reply within one business day.</p>
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">
+        <input type="hidden" name="form-name" value="contact">
+        <p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
+        <input name="name" placeholder="Your name" autocomplete="name" required>
+        <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+        <textarea name="message" placeholder="What do you need?"></textarea>
+        <button class="pill lg" type="submit">Send message →</button>
+        <p id="form-msg" style="display:none;margin:0;text-align:center;color:#34d399">Thanks! We got your message and will reply within one business day.</p>
+      </form>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Bottom-Line Publishing</span><span>solutionblp.com</span></div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const st=document.getElementById('sticky'),hero=document.querySelector('.hero'),ct=document.getElementById('contact');
+function chk(){const h=hero.getBoundingClientRect().bottom<80,c=ct.getBoundingClientRect().top<innerHeight*.7;st.classList.toggle('show',h&&!c)}
+addEventListener('scroll',chk,{passive:true});chk();
+const f=document.getElementById('contact-form');
+f.addEventListener('submit',e=>{e.preventDefault();const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
+fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+.then(r=>{if(!r.ok)throw 0;f.reset();btn.style.display='none';document.getElementById('form-msg').style.display='block'})
+.catch(()=>{btn.disabled=false;btn.textContent='Something went wrong, try again'})});
+</script>
+</body>
+</html>
