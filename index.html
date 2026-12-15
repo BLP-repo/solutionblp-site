@@ -175,10 +175,13 @@ const st=document.getElementById('sticky'),hero=document.querySelector('.hero'),
 function chk(){const h=hero.getBoundingClientRect().bottom<80,c=ct.getBoundingClientRect().top<innerHeight*.7;st.classList.toggle('show',h&&!c)}
 addEventListener('scroll',chk,{passive:true});chk();
 const f=document.getElementById('contact-form');
+const HUB_LEAD='https://hub.solutionblp.com/api/lead',BACKUP='https://formsubmit.co/ajax/agenceblp1@gmail.com';
 f.addEventListener('submit',e=>{e.preventDefault();const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
-fetch('https://formsubmit.co/ajax/agenceblp1@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
-.then(r=>r.json()).then(d=>{if(d.success!=='true'&&d.success!==true)throw 0;f.reset();btn.style.display='none';document.getElementById('form-msg').style.display='block'})
-.catch(()=>{btn.disabled=false;btn.textContent='Something went wrong, try again'})});
+const fd=new FormData(f),ok=()=>{f.reset();btn.style.display='none';document.getElementById('form-msg').style.display='block'},fail=()=>{btn.disabled=false;btn.textContent='Something went wrong, try again'};
+// 1) send it to the BLP Client Hub (it becomes a lead there and we get an email); 2) if the hub can't be reached, fall back to the old email route so no message is lost
+fetch(HUB_LEAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:fd.get('name'),email:fd.get('email'),message:fd.get('message'),_honey:fd.get('_honey')})})
+.then(r=>r.json()).then(d=>{if(!d.ok)throw 0;ok()})
+.catch(()=>fetch(BACKUP,{method:'POST',headers:{'Accept':'application/json'},body:fd}).then(r=>r.json()).then(d=>{if(d.success!=='true'&&d.success!==true)throw 0;ok()}).catch(fail))});
 </script>
 </body>
 </html>
