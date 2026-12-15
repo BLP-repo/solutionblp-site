@@ -158,14 +158,14 @@ const page = (c) => {
 <link rel="alternate" hreflang="x-default" href="${SITE}/en/">
 <meta property="og:title" content="${c.title}">
 <meta property="og:description" content="${c.description}">
-<meta name="theme-color" content="#05070b">
+<meta name="theme-color" content="#1d5fd1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="../img/sky-night.jpg" media="(min-width:761px)">
+<link rel="preload" as="image" href="../img/sky-day.jpg" media="(min-width:761px)">
 <link rel="stylesheet" href="../css/site.css">
 </head>
-<body class="night">
+<body class="day">
 
 <header class="top"><nav>
   <a class="brand" href="#top">${brand(c)}</a>
@@ -263,9 +263,6 @@ const page = (c) => {
 <footer><div class="wrap"><span class="brand">${brand(c)}</span><span class="lang"><a class="${c.lang === 'fr' ? 'on' : ''}" href="../fr/" data-lang>FR</a><a class="${c.lang === 'en' ? 'on' : ''}" href="../en/" data-lang>EN</a></span><span>© 2026 Bottom-Line Publishing · solutionblp.com</span></div></footer>
 
 <a class="sticky-cta" id="sticky" href="#contact">${c.nav.cta}</a>
-
-<!-- Preview only: remove before going live -->
-<div class="preview" role="group" aria-label="Sky"><button type="button" data-sky="night">Night</button><button type="button" data-sky="day">Day</button></div>
 
 <script>
 const IDEAS=${JSON.stringify(c.ideas)};

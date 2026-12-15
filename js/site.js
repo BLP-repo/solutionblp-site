@@ -8,12 +8,10 @@
 
   // ---- Night or day sky. Default night; ?sky=day (or the preview switch) shows the day version. ----
   const asked = new URLSearchParams(location.search).get('sky');
-  let mode = asked === 'day' || asked === 'night' ? asked : (localStorage.getItem('blp-sky') || 'night');
+  let mode = asked === 'day' || asked === 'night' ? asked : 'day';
   function setMode(m) {
     mode = m; body.classList.toggle('day', m === 'day'); body.classList.toggle('night', m !== 'day');
     document.querySelectorAll('.preview button').forEach((b) => b.classList.toggle('on', b.dataset.sky === m));
-    try { localStorage.setItem('blp-sky', m); } catch (e) {}
-    const u = new URL(location.href); u.searchParams.set('sky', m); history.replaceState(null, '', u);
     if (sky) sky.clear();
     box.querySelectorAll('.idea').forEach((e) => e.remove()); live = 0;
   }
@@ -54,23 +52,45 @@
       if (!tr.fired && p >= tr.at) { tr.fired = true; tr.done && tr.done(); }
       return p < 1;
     }
+    // A real contrail: two thin engine lines that form a little behind the plane, then slowly
+    // merge, spread, turn soft and lumpy, drift with the wind and fade. Drawn with soft "puffs".
+    const puff = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.45, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return c; })();
     function contrail(tr, now) {
-      const p = Math.min(1, (now - tr.t0) / tr.dur);
-      if (p < 1) tr.pts.push([tr.x0 + (tr.x1 - tr.x0) * p, tr.y0 + (tr.y1 - tr.y0) * p, now]);
-      const life = 9000; let alive = false;
-      ctx.lineCap = 'round';
-      for (let i = 1; i < tr.pts.length; i++) {
-        const [x0, y0] = tr.pts[i - 1], [x1, y1, t] = tr.pts[i], age = (now - t) / life;
-        if (age >= 1) continue; alive = true;
-        const a = 0.8 * (1 - age) * Math.min(1, (now - t) / 250 + 0.35);
-        ctx.strokeStyle = `rgba(255,255,255,${a * 0.35})`; ctx.lineWidth = 3 + age * 22; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-        ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.lineWidth = 1.4 + age * 6; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      const p = Math.min(1, (now - tr.t0) / tr.dur), life = tr.life || 15000, STEP = 3;
+      const dx = tr.x1 - tr.x0, dy = tr.y1 - tr.y0, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+      if (!tr.wind) { tr.wind = [rnd(-4, 4), rnd(-3, 1)]; tr.wv = [rnd(30, 55), rnd(0, 6.3), rnd(90, 160), rnd(0, 6.3)]; }
+      // lay down points every few pixels, each with its own bit of turbulence
+      const headD = L * p;
+      for (let d = tr.pts.length * STEP; d <= headD; d += STEP) {
+        tr.pts.push({ d, t: tr.t0 + (d / L) * tr.dur, k: rnd(0.8, 1.2), w: 0.55 * Math.sin(d / tr.wv[0] + tr.wv[1]) + 0.45 * Math.sin(d / tr.wv[2] + tr.wv[3]) });
       }
-      if (p < 1) { // the plane itself: a small bright glint
-        const [x, y] = tr.pts[tr.pts.length - 1];
-        ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.beginPath(); ctx.arc(x, y, 1.7, 0, 6.29); ctx.fill();
-        alive = true;
+      let alive = p < 1, prev = null;
+      for (const pt of tr.pts) {
+        const ageMs = now - pt.t, age = ageMs / life; if (age >= 1) continue; alive = true;
+        const behind = headD - pt.d; const form = p < 1 ? Math.min(1, Math.max(0, (behind - 5) / 22)) : 1; // a short gap behind the plane
+        if (form <= 0) { prev = null; continue; }
+        const sec = ageMs / 1000, wob = pt.w * Math.pow(age, 0.8) * 16; // smooth, slow-growing waviness
+        const x = tr.x0 + ux * pt.d + nx * wob + tr.wind[0] * sec, y = tr.y0 + uy * pt.d + ny * wob + tr.wind[1] * sec;
+        const A = 0.62 * form * Math.pow(1 - age, 1.6);
+        // soft body that spreads with age
+        const r = (2.2 + Math.pow(age, 0.7) * 26) * pt.k, a = Math.min(0.9, (A * STEP * 2.2) / (2 * r));
+        ctx.globalAlpha = a; ctx.drawImage(puff, x - r, y - r, r * 2, r * 2);
+        // two crisp engine lines while it is young
+        const sep = 1.3 + age * 10;
+        if (age < 0.22 && prev) {
+          ctx.globalAlpha = form * (1 - age / 0.22) * 0.8; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.1; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(prev[0] + nx * prev[2], prev[1] + ny * prev[2]); ctx.lineTo(x + nx * sep, y + ny * sep);
+          ctx.moveTo(prev[0] - nx * prev[2], prev[1] - ny * prev[2]); ctx.lineTo(x - nx * sep, y - ny * sep); ctx.stroke();
+        }
+        prev = [x, y, sep];
       }
+      if (p < 1) { // the plane: a tiny bright glint catching the sun
+        const x = tr.x0 + ux * headD, y = tr.y0 + uy * headD;
+        ctx.globalAlpha = 0.5; ctx.drawImage(puff, x - 5, y - 5, 10, 10);
+        ctx.globalAlpha = 1; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(x, y, 2.1, 0.9, Math.atan2(uy, ux), 0, 6.29); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
       if (!tr.fired && p >= tr.at) { tr.fired = true; tr.done && tr.done(); }
       return alive;
     }
@@ -103,7 +123,7 @@
   // A free spot for a label of size w×h (top-left corner), away from the headline and other ideas
   function spot(lw, lh) {
     const H = hero.getBoundingClientRect(), C = center.getBoundingClientRect();
-    const c0 = C.left - H.left - 24, c1 = C.right - H.left + 24, r0 = C.top - H.top - 24, r1 = C.bottom - H.top + 24;
+    const c0 = C.left - H.left - 24, c1 = C.right - H.left + 24, r0 = C.top - H.top - 64, r1 = C.bottom - H.top + 24;
     const others = [...box.querySelectorAll('.idea')].filter((e) => e.dataset.x).map((e) => [+e.dataset.x, +e.dataset.y, +e.dataset.w, +e.dataset.h]);
     for (let i = 0; i < 40; i++) {
       const x = rnd(16, H.width - lw - 16), y = rnd(110, Math.max(116, H.height * (small() ? 0.9 : 0.6)) - lh);
@@ -128,13 +148,14 @@
     live++;
     const [x, y] = p;
     if (mode === 'day') {
-      // a plane crosses, laying a contrail; the idea is written just above it
-      const ang = rnd(-0.16, 0.16), dirR = Math.random() < 0.5, span = lw + rnd(160, 260);
-      const cy = y + lh + 6, xa = x - (span - lw) / 2, xb = xa + span;
-      const [x0, x1] = dirR ? [xa, xb] : [xb, xa];
-      const y0 = cy - Math.sin(ang) * span / 2 * (dirR ? 1 : -1), y1 = cy + Math.sin(ang) * span / 2 * (dirR ? 1 : -1);
+      // a plane flies out toward the edge of the sky, away from the headline; the idea is written above its trail
+      const H = hero.getBoundingClientRect(), C = center.getBoundingClientRect();
+      const out = x + lw / 2 < (C.left + C.right) / 2 - H.left ? -1 : 1; // which way is "away from the middle"
+      const ang = rnd(-0.12, 0.12), span = lw + rnd(320, 520), cy = y + lh + 14;
+      const x0 = out > 0 ? x - 16 : x + lw + 16, x1 = x0 + out * span;
+      const y0 = cy - Math.tan(ang) * (lw / 2 + 16) * out, y1 = y0 + Math.tan(ang) * span * out;
       place(el, x, y, lw, lh); el.style.transform = `rotate(${ang}rad)`; el.style.transformOrigin = 'center bottom';
-      sky && sky.add({ kind: 'contrail', x0, y0, x1, y1, dur: span * rnd(9, 12), at: 0.35, done: () => show(el, 6500) });
+      sky && sky.add({ kind: 'contrail', x0, y0, x1, y1, dur: span * rnd(13, 17), at: (lw * 0.45 + 16) / span, done: () => show(el, 7500) });
     } else {
       // a shooting star burns out right where the idea appears
       const goRight = Math.random() < 0.5, dist = rnd(200, 360), dy = dist * rnd(0.35, 0.6);
@@ -158,7 +179,7 @@
     place(el, p[0], p[1], lw, lh); live++;
     const sx = F.left - H.left + F.width / 2, sy = F.top - H.top;
     if (sky && !reduce) {
-      if (mode === 'day') sky.add({ kind: 'contrail', x0: sx, y0: sy, x1: p[0] + lw / 2, y1: p[1] + lh + 6, dur: 1800, at: 0.9, done: () => show(el, 9000) });
+      if (mode === 'day') sky.add({ kind: 'contrail', x0: sx, y0: sy, x1: p[0] + lw / 2, y1: p[1] + lh + 14, dur: 2400, at: 0.9, done: () => show(el, 9000) });
       else sky.add({ kind: 'meteor', x0: sx, y0: sy, x1: p[0] + lw / 2, y1: p[1] + lh / 2, len: 160, dur: 1100, at: 0.8, done: () => show(el, 9000) });
     } else show(el, 9000);
     msg.value = msg.value ? msg.value + '\n' + text : text; msg.classList.add('filled');
