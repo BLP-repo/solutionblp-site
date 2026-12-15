@@ -1,63 +1,59 @@
-// Builds en/index.html and fr/index.html from the copy below, so both languages always share one layout.
-// Run: node build.mjs   (then open en/index.html through a local server)
+// Builds en/index.html and fr/index.html from the copy below, so both languages share one layout.
+// Run: node build.mjs
 import fs from 'node:fs';
 
-// Which look ships. While choosing, the preview bar (bottom left) switches between the four.
-const DEFAULT_THEME = 'paper';
 const SITE = 'https://solutionblp.com';
 const FORM = 'agenceblp1@gmail.com';
 
 const T = {
   en: {
-    lang: 'en', other: 'fr', otherLabel: 'FR', name: 'BLP Solutions',
-    title: 'BLP Solutions | Less paperwork for Quebec trade and transport businesses',
-    description: 'We build software that takes the retyping and paper chasing off trade, construction and transport businesses in Quebec. Your people approve everything.',
-    nav: { build: 'What we build', work: 'Our work', how: 'How it works', cta: 'Get in touch' },
+    lang: 'en', name: 'BLP Solutions',
+    title: 'BLP Solutions | If you can picture it, we can build it',
+    description: 'Custom software for trade, construction and transport businesses in Quebec. Tell us what you wish your office could do, and we build it.',
+    nav: { wall: 'Ideas', work: 'Our work', how: 'How it works', cta: 'Tell us your idea' },
     hero: {
-      eyebrow: 'For trade, construction and transport businesses in Quebec',
-      h1: 'We take the <em>paperwork</em> off your business.',
-      sub: 'Crew texts, timesheets, job photos, quotes and invoices. We build software that handles them for you. Your people approve everything, and you keep the software you already use.',
-      cta: 'Tell us what eats your week',
-      note: 'Built by the two people you’ll actually talk to.',
+      eyebrow: 'Custom software for Quebec trade, construction and transport businesses',
+      h1: ['If you can picture it,', 'we can <em>build it.</em>'],
+      sub: 'The hours your office loses to paperwork are full of software nobody has built yet. Tell us what you wish worked differently, and we build it around how your business already runs.',
+      ask: 'What do you wish your office could do?',
+      placeholder: 'e.g. My guys text their hours and it fills the timesheet',
+      launch: 'Launch it',
+      launched: 'Love it. It’s in the form below, ready to send.',
+      scroll: 'Or keep scrolling to see what’s possible',
     },
-    build: {
-      eyebrow: 'What we build',
-      h2: 'Software built around how your business already works.',
-      lead: 'Every business runs a little differently, so we don’t sell a package. We look at how the work gets done today and build whatever takes it off your plate. Here’s the kind of thing we often start with.',
-      items: [
-        ['Quotes to invoices to paid', 'A quote turns into an invoice, and the invoice gets paid, without anyone typing it in twice.'],
-        ['Crew hours by text', 'Your guys text their hours from the field, and they land on a timesheet for each job.'],
-        ['Photos and receipts filed for you', 'Job photos and supplier receipts end up in the right job file on their own.'],
-        ['Extras that get billed', 'Extra work asked for on site gets written down when it happens, so it makes it onto the invoice.'],
-      ],
-      more: 'Don’t see yours in the list? That’s normal. Most of what we build starts with someone asking, “Is there a way to stop doing this by hand?”',
-      moreLink: 'Tell us about yours',
-      behind: 'How it works behind the scenes: AI reads the text, photo or email and fills in the details. A person on your team checks it and approves it. Nothing gets sent or saved without them.',
+    ideas: ['Text your hours, get a timesheet', 'Quote from a photo', 'Invoices that chase themselves', 'SAAQ inspection reminders', 'Receipts filed to the right job', 'Extras that get billed', 'One screen for every job', 'Dispatch by text', 'PM schedule per truck', 'Voice notes to work orders', 'Change orders signed on site', 'Material lists from the quote', 'Daily job reports in French and English', 'Payment links on every invoice', 'Who still owes me?', 'Job photos sorted by address', 'Fuel receipts to the books', 'Crew schedule for tomorrow', 'Warranty tracker', 'Safety checklists on the phone', 'Supplier price checker', 'Timesheets to payroll', 'Quotes that follow up', 'Customer portal', 'Equipment rental log', 'Inventory in the van', 'Kilometres per job', 'Before and after photos to the client', 'Weekly numbers for the owner', 'Permit and licence renewals', 'Bills of lading without retyping', 'Driver logs in one place', 'Subcontractor invoices matched to jobs', 'Holdbacks you never forget', 'Leads into the calendar', 'Estimates in two minutes', 'Tool checkout tracker', 'Service calls booked by text', 'Seasonal maintenance reminders', 'QuickBooks without the typing'],
+    wall: {
+      eyebrow: 'Ideas',
+      h2: 'Every business runs differently. So does what we build.',
+      lead: 'These are a few of the things a trade or transport business could run on. None of them is a package. Each one starts with someone saying, “Is there a way to stop doing this by hand?”',
+      yours: 'Yours goes here',
+      yoursSub: 'Whatever you’re picturing.',
     },
+    mocks: { invoice: 'Invoice', paid: 'Paid', timesheet: 'Timesheet', fromText: 'from texts', dispatch: 'Tomorrow', inspection: 'Inspection', due: 'SAAQ due in 12 days', receipt: 'Receipt', filed: 'Filed to job 218', quote: 'Quote', reminder: 'Reminder sent', change: 'Extra on site', approve: 'Approve', week: 'This week', owed: 'Still owed', photos: 'Job photos', stock: 'Van stock', route: 'Route', voice: 'Voice note', workorder: 'Work order created' },
     work: {
       eyebrow: 'Our work',
-      h2: 'Software already running in real businesses.',
+      h2: 'Already running in real businesses.',
+      lead: 'Each of these started as one sentence from the person doing the work.',
       cases: [
-        { tag: 'Trucking', name: 'PM Boss', img: '', link: 'https://pmboss.app', linkLabel: 'pmboss.app',
-          body: 'A truck’s maintenance used to live in a notebook. Now the driver talks to the app after a job, and it logs the work, keeps track of the next PM and SAAQ inspection, and writes the report.' },
-        { tag: 'Home services', name: 'SOS Maison Ops Center', img: 'sosmaison-dashboard.jpg',
-          body: 'Quotes, jobs, payments and customers in one place. It replaced a $200-a-month subscription with software the company owns, plus reminders that go out on their own.' },
-        { tag: 'Metal finishing', name: 'Presto Polish', img: '',
-          body: 'Invoicing used to take about five hours a week in Excel, at night. Now the owners send an invoice from their phone on the job site in about two minutes.' },
+        { tag: 'Trucking', name: 'PM Boss', img: '', link: 'https://pmboss.app', linkLabel: 'pmboss.app', quote: '“I keep my truck’s maintenance in a notebook.”',
+          body: 'Now the driver talks to the app after a job. It logs the work, keeps track of the next PM and SAAQ inspection, and writes the report.' },
+        { tag: 'Home services', name: 'SOS Maison Ops Center', img: 'sosmaison-dashboard.jpg', quote: '“We pay for software we can’t change.”',
+          body: 'Quotes, jobs, payments and customers now live in one place the company owns, with reminders that go out on their own.' },
+        { tag: 'Metal finishing', name: 'Presto Polish', img: '', quote: '“Invoices eat my evenings.”',
+          body: 'Invoicing used to take about five hours a week in Excel. Now the owners send an invoice from their phone on the job site in about two minutes.' },
       ],
-      soonTitle: 'More on the way',
-      soon: 'We’re building for a few more trade businesses right now. Their stories go up here very soon.',
+      soon: 'More on the way. We’re building for a few more trade businesses right now.',
       shot: 'Screenshot coming soon',
     },
     how: {
       eyebrow: 'How it works',
-      h2: 'We start small and build one piece at a time.',
+      h2: 'From one sentence to software you trust.',
       steps: [
-        ['We come sit with you', 'We spend 30 minutes with whoever does your paperwork and watch one real job go from start to invoice. It’s free, and we’ll tell you honestly what we could take off their plate.'],
+        ['We come sit with you', 'Thirty minutes with whoever does your paperwork, watching one real job go from start to invoice. It’s free, and we tell you honestly what we could take off their plate.'],
         ['You see a demo', 'A few days later, you see it working on documents that look like yours, before you commit to anything.'],
         ['We build it in pieces', 'We build and test in a safe copy, never in your live system or your accounting.'],
-        ['It runs next to your old way', 'Your old process stays until you trust the new one. We train your team ourselves, in person.'],
-        ['We stay on', 'We keep it running, fix what breaks and adjust it when your business changes. Then we look at the next thing worth taking off your plate.'],
+        ['It runs next to your old way', 'Your old process stays until you trust the new one. Your people approve everything, and we train them ourselves.'],
+        ['We stay on, and dream up the next one', 'We keep it running and adjust it as you grow. Then we look at the next thing worth taking off your plate.'],
       ],
     },
     about: {
@@ -66,66 +62,64 @@ const T = {
       body: 'We’re <strong>Emrique Gauthier</strong> and <strong>Kurtis Sutton</strong>. We run businesses of our own, and we built our first software to get rid of our own paperwork. You deal with the two people building it, in French or English.',
     },
     contact: {
-      h2: 'Tell us what eats your week.',
+      eyebrow: 'Your turn',
+      h2: 'Tell us the idea. We’ll tell you how we’d build it.',
       sub: 'A few lines is enough. We reply within one business day.',
       name: 'Your name', phone: 'Phone', business: 'Business name',
-      message: 'What takes the most time in your office? (optional)',
-      send: 'Send', sending: 'Sending…', error: 'Something went wrong, try again',
-      thanks: 'Thanks! We got your message and will get back to you within one business day.',
-      subject: 'New message from solutionblp.com (EN)',
+      message: 'What do you wish your office could do?',
+      send: 'Send my idea', sending: 'Sending…', error: 'Something went wrong, try again',
+      thanks: 'Thanks! We got your idea and will get back to you within one business day.',
+      subject: 'New idea from solutionblp.com (EN)',
     },
-    footer: 'Bottom-Line Publishing',
   },
   fr: {
-    lang: 'fr', other: 'en', otherLabel: 'EN', name: 'Solutions BLP',
-    title: 'Solutions BLP | Moins de paperasse pour les entreprises de métiers et de transport au Québec',
-    description: 'On bâtit des logiciels qui enlèvent la saisie en double et la paperasse aux entreprises de métiers, de construction et de transport au Québec. Vos employés approuvent tout.',
-    nav: { build: 'Ce qu’on bâtit', work: 'Nos réalisations', how: 'Comment ça marche', cta: 'Nous écrire' },
+    lang: 'fr', name: 'Solutions BLP',
+    title: 'Solutions BLP | Si vous pouvez l’imaginer, on peut le bâtir',
+    description: 'Des logiciels sur mesure pour les entreprises de métiers, de construction et de transport au Québec. Dites-nous ce que vous aimeriez que votre bureau fasse, et on le bâtit.',
+    nav: { wall: 'Idées', work: 'Réalisations', how: 'Comment ça marche', cta: 'Parlez-nous de votre idée' },
     hero: {
-      eyebrow: 'Pour les entreprises de métiers, de construction et de transport au Québec',
-      h1: 'On enlève la <em>paperasse</em> de votre entreprise.',
-      sub: 'Textos des gars, feuilles de temps, photos de chantier, soumissions et factures. On bâtit le logiciel qui s’en occupe pour vous. Vos employés approuvent tout, et vous gardez les logiciels que vous utilisez déjà.',
-      cta: 'Dites-nous ce qui gruge votre semaine',
-      note: 'Bâti par les deux personnes à qui vous allez vraiment parler.',
+      eyebrow: 'Logiciels sur mesure pour les entreprises de métiers, de construction et de transport au Québec',
+      h1: ['Si vous pouvez l’imaginer,', 'on peut le <em>bâtir.</em>'],
+      sub: 'Les heures que votre bureau perd dans la paperasse sont pleines de logiciels que personne n’a encore bâtis. Dites-nous ce que vous aimeriez qui marche autrement, et on le bâtit autour de la façon dont votre entreprise roule déjà.',
+      ask: 'Qu’est-ce que vous aimeriez que votre bureau fasse?',
+      placeholder: 'ex. Mes gars textent leurs heures et ça remplit la feuille de temps',
+      launch: 'Lancez-la',
+      launched: 'Excellent. Votre idée est dans le formulaire plus bas, prête à envoyer.',
+      scroll: 'Ou descendez pour voir ce qui est possible',
     },
-    build: {
-      eyebrow: 'Ce qu’on bâtit',
-      h2: 'Des logiciels bâtis autour de la façon dont votre entreprise fonctionne déjà.',
-      lead: 'Chaque entreprise fonctionne un peu différemment, alors on ne vend pas de forfait. On regarde comment le travail se fait aujourd’hui et on bâtit ce qu’il faut pour vous l’enlever des mains. Voici le genre de choses par lesquelles on commence souvent.',
-      items: [
-        ['De la soumission à la facture payée', 'La soumission devient une facture, et la facture se fait payer, sans que personne retape quoi que ce soit.'],
-        ['Les heures par texto', 'Vos gars textent leurs heures du chantier, et elles arrivent sur une feuille de temps par job.'],
-        ['Photos et reçus classés pour vous', 'Les photos de chantier et les reçus de fournisseurs se rangent tout seuls dans le bon dossier.'],
-        ['Des extras qui se facturent', 'Les extras demandés sur le chantier sont notés sur le moment, pour qu’ils se retrouvent sur la facture.'],
-      ],
-      more: 'Vous ne voyez pas votre cas dans la liste? C’est normal. La plupart de ce qu’on bâtit commence par quelqu’un qui demande : « Y a-tu moyen d’arrêter de faire ça à la main? »',
-      moreLink: 'Parlez-nous du vôtre',
-      behind: 'Comment ça marche en coulisses : l’IA lit le texto, la photo ou le courriel et remplit les détails. Une personne de votre équipe vérifie et approuve. Rien n’est envoyé ni enregistré sans elle.',
+    ideas: ['Textez vos heures, recevez la feuille de temps', 'Une soumission à partir d’une photo', 'Des factures qui se relancent toutes seules', 'Rappels d’inspection SAAQ', 'Reçus classés dans la bonne job', 'Des extras qui se facturent', 'Un écran pour toutes vos jobs', 'Répartition par texto', 'Entretien préventif par camion', 'Notes vocales en bons de travail', 'Avenants signés sur le chantier', 'Liste de matériel à partir de la soumission', 'Rapports de chantier quotidiens', 'Lien de paiement sur chaque facture', 'Qui me doit encore de l’argent?', 'Photos de chantier classées par adresse', 'Reçus d’essence dans les livres', 'L’horaire des gars pour demain', 'Suivi des garanties', 'Listes de sécurité sur le téléphone', 'Comparateur de prix fournisseurs', 'Feuilles de temps vers la paie', 'Des soumissions qui font leur suivi', 'Portail client', 'Registre de location d’équipement', 'Inventaire dans le camion', 'Kilométrage par job', 'Photos avant-après au client', 'Les chiffres de la semaine pour le boss', 'Renouvellement de permis et de licences', 'Connaissements sans rien retaper', 'Registres des chauffeurs au même endroit', 'Factures de sous-traitants jumelées aux jobs', 'Des retenues jamais oubliées', 'Demandes de clients dans le calendrier', 'Estimations en deux minutes', 'Suivi des outils empruntés', 'Appels de service réservés par texto', 'Rappels d’entretien saisonnier', 'QuickBooks sans la saisie'],
+    wall: {
+      eyebrow: 'Idées',
+      h2: 'Chaque entreprise roule différemment. Ce qu’on bâtit aussi.',
+      lead: 'Voici quelques-unes des choses sur lesquelles une entreprise de métiers ou de transport pourrait rouler. Aucune n’est un forfait. Chacune commence par quelqu’un qui demande : « Y a-tu moyen d’arrêter de faire ça à la main? »',
+      yours: 'La vôtre va ici',
+      yoursSub: 'Peu importe ce que vous imaginez.',
     },
+    mocks: { invoice: 'Facture', paid: 'Payée', timesheet: 'Feuille de temps', fromText: 'par texto', dispatch: 'Demain', inspection: 'Inspection', due: 'SAAQ dans 12 jours', receipt: 'Reçu', filed: 'Classé dans la job 218', quote: 'Soumission', reminder: 'Relance envoyée', change: 'Extra sur le chantier', approve: 'Approuver', week: 'Cette semaine', owed: 'À recevoir', photos: 'Photos de chantier', stock: 'Stock du camion', route: 'Trajet', voice: 'Note vocale', workorder: 'Bon de travail créé' },
     work: {
       eyebrow: 'Nos réalisations',
-      h2: 'Des logiciels qui roulent déjà dans de vraies entreprises.',
+      h2: 'Déjà en marche dans de vraies entreprises.',
+      lead: 'Chacune a commencé par une phrase de la personne qui fait le travail.',
       cases: [
-        { tag: 'Camionnage', name: 'PM Boss', img: '', link: 'https://pmboss.app', linkLabel: 'pmboss.app',
-          body: 'L’entretien du camion tenait dans un calepin. Maintenant, le chauffeur parle à l’app après chaque job : elle enregistre le travail, suit le prochain entretien préventif et l’inspection SAAQ, et rédige le rapport.' },
-        { tag: 'Services résidentiels', name: 'SOS Maison Ops Center', img: 'sosmaison-dashboard.jpg',
-          body: 'Soumissions, jobs, paiements et clients au même endroit. Ça a remplacé un abonnement de 200 $ par mois par un logiciel qui appartient à l’entreprise, avec des rappels qui partent tout seuls.' },
-        { tag: 'Polissage de métal', name: 'Presto Polish', img: '',
-          body: 'La facturation prenait environ cinq heures par semaine dans Excel, le soir. Maintenant, les propriétaires envoient une facture de leur téléphone, sur le chantier, en à peu près deux minutes.' },
+        { tag: 'Camionnage', name: 'PM Boss', img: '', link: 'https://pmboss.app', linkLabel: 'pmboss.app', quote: '« Je suis l’entretien de mon camion dans un calepin. »',
+          body: 'Maintenant, le chauffeur parle à l’app après chaque job. Elle enregistre le travail, suit le prochain entretien préventif et l’inspection SAAQ, et rédige le rapport.' },
+        { tag: 'Services résidentiels', name: 'SOS Maison Ops Center', img: 'sosmaison-dashboard.jpg', quote: '« On paie pour un logiciel qu’on ne peut pas changer. »',
+          body: 'Soumissions, jobs, paiements et clients sont maintenant au même endroit, dans un logiciel qui appartient à l’entreprise, avec des rappels qui partent tout seuls.' },
+        { tag: 'Polissage de métal', name: 'Presto Polish', img: '', quote: '« Les factures me mangent mes soirées. »',
+          body: 'La facturation prenait environ cinq heures par semaine dans Excel. Maintenant, les propriétaires envoient une facture de leur téléphone, sur le chantier, en à peu près deux minutes.' },
       ],
-      soonTitle: 'D’autres s’en viennent',
-      soon: 'On bâtit en ce moment pour quelques autres entreprises de métiers. Leurs histoires arrivent ici très bientôt.',
+      soon: 'D’autres s’en viennent. On bâtit en ce moment pour quelques autres entreprises de métiers.',
       shot: 'Capture d’écran à venir',
     },
     how: {
       eyebrow: 'Comment ça marche',
-      h2: 'On commence petit et on bâtit une pièce à la fois.',
+      h2: 'D’une phrase à un logiciel en qui vous avez confiance.',
       steps: [
-        ['On vient s’asseoir avec vous', 'On passe 30 minutes avec la personne qui fait votre paperasse et on regarde une vraie job passer du début jusqu’à la facture. C’est gratuit, et on vous dit honnêtement ce qu’on pourrait lui enlever des mains.'],
+        ['On vient s’asseoir avec vous', 'Trente minutes avec la personne qui fait votre paperasse, à regarder une vraie job passer du début jusqu’à la facture. C’est gratuit, et on vous dit honnêtement ce qu’on pourrait lui enlever des mains.'],
         ['Vous voyez une démo', 'Quelques jours plus tard, vous le voyez fonctionner sur des documents qui ressemblent aux vôtres, avant de vous engager.'],
         ['On le bâtit en morceaux', 'On bâtit et on teste dans une copie, jamais dans votre système en direct ni dans votre comptabilité.'],
-        ['Il roule à côté de votre ancienne façon', 'Votre façon de faire reste en place tant que vous n’avez pas confiance dans la nouvelle. On forme votre équipe nous-mêmes, en personne.'],
-        ['On reste là', 'On garde le tout en marche, on règle ce qui brise et on l’ajuste quand votre entreprise change. Ensuite, on regarde la prochaine chose à vous enlever des mains.'],
+        ['Il roule à côté de votre ancienne façon', 'Votre façon de faire reste en place tant que vous n’avez pas confiance dans la nouvelle. Vos employés approuvent tout, et on les forme nous-mêmes.'],
+        ['On reste là, et on imagine la suite', 'On garde le tout en marche et on l’ajuste à mesure que vous grandissez. Ensuite, on regarde la prochaine chose à vous enlever des mains.'],
       ],
     },
     about: {
@@ -134,20 +128,42 @@ const T = {
       body: 'On est <strong>Emrique Gauthier</strong> et <strong>Kurtis Sutton</strong>. On gère nos propres entreprises, et on a bâti nos premiers logiciels pour se débarrasser de notre propre paperasse. Vous faites affaire avec les deux personnes qui le bâtissent, en français ou en anglais.',
     },
     contact: {
-      h2: 'Dites-nous ce qui gruge votre semaine.',
+      eyebrow: 'À vous',
+      h2: 'Dites-nous l’idée. On vous dit comment on la bâtirait.',
       sub: 'Quelques lignes suffisent. On vous répond en un jour ouvrable.',
       name: 'Votre nom', phone: 'Téléphone', business: 'Nom de l’entreprise',
-      message: 'Qu’est-ce qui prend le plus de temps au bureau? (facultatif)',
-      send: 'Envoyer', sending: 'Envoi…', error: 'Oups, réessayez',
-      thanks: 'Merci! On a bien reçu votre message et on vous revient en un jour ouvrable.',
-      subject: 'Nouveau message de solutionblp.com (FR)',
+      message: 'Qu’est-ce que vous aimeriez que votre bureau fasse?',
+      send: 'Envoyer mon idée', sending: 'Envoi…', error: 'Oups, réessayez',
+      thanks: 'Merci! On a bien reçu votre idée et on vous revient en un jour ouvrable.',
+      subject: 'Nouvelle idée de solutionblp.com (FR)',
     },
-    footer: 'Bottom-Line Publishing',
   },
 };
 
-const page = (c) => `<!DOCTYPE html>
-<html lang="${c.lang}" data-theme="${DEFAULT_THEME}">
+// Small app previews for the scrolling wall, drawn in HTML/CSS (no screenshots needed).
+const mocks = (m) => ({
+  invoice: `<div class="mk"><div class="mh"><b>${m.invoice} #1042</b><span class="pill ok">${m.paid} ✓</span></div><div class="ln"><i style="width:62%"></i><em>480,00</em></div><div class="ln"><i style="width:48%"></i><em>215,50</em></div><div class="ln"><i style="width:55%"></i><em>96,00</em></div><div class="tot"><span>Total</span><b>791,50 $</b></div></div>`,
+  timesheet: `<div class="mk"><div class="mh"><b>${m.timesheet}</b><span class="pill">${m.fromText}</span></div><div class="bub">7h → 15h30 · Tremblay</div><div class="bars sm">${[70, 85, 60, 90, 78].map((h) => `<i style="height:${h}%"></i>`).join('')}</div></div>`,
+  dispatch: `<div class="mk"><div class="mh"><b>${m.dispatch}</b><span class="pill">3</span></div><div class="cols"><div><span class="blk a"></span><span class="blk b"></span></div><div><span class="blk c"></span></div><div><span class="blk b"></span><span class="blk a"></span><span class="blk c"></span></div></div></div>`,
+  inspection: `<div class="mk"><div class="mh"><b>${m.inspection}</b><span class="pill warn">!</span></div><div class="chk on"><s></s><i style="width:60%"></i></div><div class="chk on"><s></s><i style="width:45%"></i></div><div class="chk"><s></s><i style="width:52%"></i></div><div class="foot">${m.due}</div></div>`,
+  receipt: `<div class="mk"><div class="mh"><b>${m.receipt}</b><span class="pill">IMG</span></div><div class="rcpt"><i></i><i></i><i></i><i style="width:40%"></i></div><div class="foot ok">→ ${m.filed}</div></div>`,
+  quote: `<div class="mk"><div class="mh"><b>${m.quote} #318</b><span class="pill">2 480 $</span></div><div class="tl"><span class="dot on"></span><i></i><span class="dot on"></span><i></i><span class="dot"></span></div><div class="foot">${m.reminder} ✓</div></div>`,
+  change: `<div class="mk"><div class="mh"><b>${m.change}</b><span class="pill">+180 $</span></div><div class="ln"><i style="width:70%"></i></div><div class="ln"><i style="width:40%"></i></div><button tabindex="-1">${m.approve}</button></div>`,
+  week: `<div class="mk"><div class="mh"><b>${m.week}</b><span class="pill ok">+12%</span></div><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:72%"></i><i style="height:95%"></i></div></div>`,
+  owed: `<div class="mk"><div class="mh"><b>${m.owed}</b><span class="pill warn">4</span></div><div class="ln"><i style="width:50%"></i><em>1 240 $</em></div><div class="ln"><i style="width:38%"></i><em>860 $</em></div><div class="ln"><i style="width:44%"></i><em>395 $</em></div></div>`,
+  photos: `<div class="mk"><div class="mh"><b>${m.photos}</b><span class="pill">24</span></div><div class="ph4"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`,
+  stock: `<div class="mk"><div class="mh"><b>${m.stock}</b><span class="pill">12</span></div><div class="meter"><i style="width:80%"></i></div><div class="meter"><i style="width:35%" class="lo"></i></div><div class="meter"><i style="width:60%"></i></div></div>`,
+  route: `<div class="mk"><div class="mh"><b>${m.route}</b><span class="pill">84 km</span></div><svg viewBox="0 0 200 70" class="map"><path d="M10 55 C 50 10, 90 70, 130 30 S 180 20, 190 12" /><circle cx="10" cy="55" r="4"/><circle cx="130" cy="30" r="4"/><circle cx="190" cy="12" r="4"/></svg></div>`,
+  voice: `<div class="mk"><div class="mh"><b>${m.voice}</b><span class="pill">0:14</span></div><div class="wave">${Array.from({ length: 22 }, (_, i) => `<i style="height:${20 + ((i * 37) % 70)}%"></i>`).join('')}</div><div class="foot ok">→ ${m.workorder}</div></div>`,
+});
+
+const page = (c) => {
+  const M = mocks(c.mocks);
+  const keys = Object.keys(M);
+  const ORDERS = [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [10, 11, 12, 3, 6, 0, 9, 2, 5, 8], [7, 4, 1, 11, 8, 12, 2, 10, 6, 3]];
+  const row = (r) => { const cards = ORDERS[r].map((i) => M[keys[i]]).join(''); return cards + cards; };
+  return `<!DOCTYPE html>
+<html lang="${c.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -157,64 +173,76 @@ const page = (c) => `<!DOCTYPE html>
 <link rel="alternate" hreflang="en" href="${SITE}/en/">
 <link rel="alternate" hreflang="fr" href="${SITE}/fr/">
 <link rel="alternate" hreflang="x-default" href="${SITE}/en/">
-<meta property="og:title" content="${c.name}">
+<meta property="og:title" content="${c.title}">
 <meta property="og:description" content="${c.description}">
-<script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('blp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="theme-color" content="#070b1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Roboto:wght@400;500;700&family=Poppins:wght@400;500;600&family=Source+Serif+4:ital,wght@1,400;1,500&family=Archivo:wght@500;700;800&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
-<div class="glow"></div>
 
 <header class="top"><nav>
-  <a class="brand" href="#top">${c.name}</a>
-  <div class="links"><a href="#build">${c.nav.build}</a><a href="#work">${c.nav.work}</a><a href="#how">${c.nav.how}</a></div>
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>${c.name}</a>
+  <div class="links"><a href="#wall">${c.nav.wall}</a><a href="#work">${c.nav.work}</a><a href="#how">${c.nav.how}</a></div>
   <div class="right">
     <span class="lang"><a class="${c.lang === 'fr' ? 'on' : ''}" href="../fr/" data-lang>FR</a><a class="${c.lang === 'en' ? 'on' : ''}" href="../en/" data-lang>EN</a></span>
-    <a class="btn" href="#contact">${c.nav.cta}</a>
+    <a class="btn sm" href="#contact">${c.nav.cta}</a>
   </div>
 </nav></header>
 
-<a class="sticky-cta" id="sticky" href="#contact">${c.hero.cta} →</a>
-
 <main id="top">
-  <section class="hero"><div class="wrap">
-    <span class="eyebrow rv">${c.hero.eyebrow}</span>
-    <h1 class="rv">${c.hero.h1}</h1>
-    <p class="sub rv">${c.hero.sub}</p>
-    <div class="hero-cta rv"><a class="btn lg" href="#contact">${c.hero.cta} →</a><span class="note">${c.hero.note}</span></div>
-  </div></section>
-
-  <section id="build"><div class="wrap">
-    <span class="eyebrow rv">${c.build.eyebrow}</span>
-    <h2 class="rv">${c.build.h2}</h2>
-    <p class="lead rv">${c.build.lead}</p>
-    <div class="grid4">
-      ${c.build.items.map(([h, p], i) => `<div class="card rv"><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${h}</h3><p>${p}</p></div>`).join('\n      ')}
+  <section class="hero" id="hero">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="ideas" id="ideas" aria-hidden="true"></div>
+    <div class="hero-in">
+      <span class="eyebrow"><span class="pulse"></span>${c.hero.eyebrow}</span>
+      <h1><span>${c.hero.h1[0]}</span><span>${c.hero.h1[1]}</span></h1>
+      <p class="sub">${c.hero.sub}</p>
+      <form class="launch" id="launch" autocomplete="off">
+        <label for="idea">${c.hero.ask}</label>
+        <div class="field"><input id="idea" name="idea" placeholder="${c.hero.placeholder}" maxlength="160"><button class="btn" type="submit">${c.hero.launch} <span aria-hidden="true">↗</span></button></div>
+        <p class="launched" id="launched" hidden><a href="#contact">${c.hero.launched} ↓</a></p>
+      </form>
+      <a class="scroll" href="#wall">${c.hero.scroll} ↓</a>
     </div>
-    <div class="more rv"><p>${c.build.more}</p><a class="textlink" href="#contact">${c.build.moreLink} →</a></div>
-    <p class="behind rv">${c.build.behind}</p>
-  </div></section>
+  </section>
 
-  <section id="work" class="band"><div class="wrap">
+  <section id="wall" class="wall-sec">
+    <div class="wrap head">
+      <span class="eyebrow rv">${c.wall.eyebrow}</span>
+      <h2 class="rv">${c.wall.h2}</h2>
+      <p class="lead rv">${c.wall.lead}</p>
+    </div>
+    <div class="wall" aria-hidden="true">
+      <div class="row"><div class="track a">${row(0)}</div></div>
+      <div class="row"><div class="track b">${row(1)}</div></div>
+      <div class="row"><div class="track c">${row(2)}</div></div>
+    </div>
+    <div class="wrap"><a class="yours rv" href="#contact"><span class="plus">+</span><span><b>${c.wall.yours}</b><small>${c.wall.yoursSub}</small></span><span class="arr">→</span></a></div>
+  </section>
+
+  <section id="work"><div class="wrap">
     <span class="eyebrow rv">${c.work.eyebrow}</span>
     <h2 class="rv">${c.work.h2}</h2>
+    <p class="lead rv">${c.work.lead}</p>
     <div class="cases">
-      ${c.work.cases.map((k) => `<article class="case rv">
-        <div class="frame">${k.img ? `<img src="../img/${k.img}" alt="${k.name}" loading="lazy">` : `<span class="ph">${k.name}<small>${c.work.shot}</small></span>`}</div>
-        <div class="body"><small class="tag">${k.tag}</small><h3>${k.name}</h3><p>${k.body}</p>${k.link ? `<a class="textlink" href="${k.link}" target="_blank" rel="noopener">${k.linkLabel} ↗</a>` : ''}</div>
+      ${c.work.cases.map((k, i) => `<article class="case rv${i === 1 ? ' big' : ''}">
+        <div class="frame">${k.img ? `<img src="../img/${k.img}" alt="${k.name}" loading="lazy">` : `<span class="ph"><span class="star"></span>${k.name}<small>${c.work.shot}</small></span>`}</div>
+        <div class="body"><small class="tag">${k.tag}</small><p class="q">${k.quote}</p><h3>${k.name}</h3><p>${k.body}</p>${k.link ? `<a class="textlink" href="${k.link}" target="_blank" rel="noopener">${k.linkLabel} ↗</a>` : ''}</div>
       </article>`).join('\n      ')}
-      <article class="case soon rv"><div class="body"><small class="tag">${c.work.soonTitle}</small><h3>${c.work.soonTitle}</h3><p>${c.work.soon}</p></div></article>
     </div>
+    <p class="soon rv"><span class="pulse"></span>${c.work.soon}</p>
   </div></section>
 
   <section id="how"><div class="wrap">
     <span class="eyebrow rv">${c.how.eyebrow}</span>
     <h2 class="rv">${c.how.h2}</h2>
-    <ol class="steps">
-      ${c.how.steps.map(([h, p], i) => `<li class="rv"><span class="num">${String(i + 1).padStart(2, '0')}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('\n      ')}
+    <ol class="steps" id="steps">
+      <svg class="thread" aria-hidden="true" preserveAspectRatio="none"><path id="thread" /></svg>
+      ${c.how.steps.map(([h, p], i) => `<li class="rv"><span class="node"><span>${i + 1}</span></span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('\n      ')}
     </ol>
   </div></section>
 
@@ -226,56 +254,41 @@ const page = (c) => `<!DOCTYPE html>
 
   <section id="contact"><div class="wrap">
     <div class="cta rv">
-      <h2>${c.contact.h2}</h2>
-      <p>${c.contact.sub}</p>
-      <form id="contact-form" method="POST" action="https://formsubmit.co/${FORM}">
-        <input type="hidden" name="_cc" value="info@bottomline.marketing">
-        <input type="hidden" name="_subject" value="${c.contact.subject}">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-        <input name="name" placeholder="${c.contact.name}" autocomplete="name" required>
-        <input type="tel" name="phone" placeholder="${c.contact.phone}" autocomplete="tel" required>
-        <input name="business" placeholder="${c.contact.business}" autocomplete="organization">
-        <textarea name="message" placeholder="${c.contact.message}"></textarea>
-        <button class="btn lg" type="submit">${c.contact.send} →</button>
-        <p id="form-msg" class="ok" hidden>${c.contact.thanks}</p>
-      </form>
+      <canvas id="sky2" aria-hidden="true"></canvas>
+      <div class="cta-in">
+        <span class="eyebrow">${c.contact.eyebrow}</span>
+        <h2>${c.contact.h2}</h2>
+        <p>${c.contact.sub}</p>
+        <form id="contact-form" method="POST" action="https://formsubmit.co/${FORM}">
+          <input type="hidden" name="_cc" value="info@bottomline.marketing">
+          <input type="hidden" name="_subject" value="${c.contact.subject}">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <textarea name="message" id="message" placeholder="${c.contact.message}" required></textarea>
+          <div class="two"><input name="name" placeholder="${c.contact.name}" autocomplete="name" required><input type="tel" name="phone" placeholder="${c.contact.phone}" autocomplete="tel" required></div>
+          <input name="business" placeholder="${c.contact.business}" autocomplete="organization">
+          <button class="btn lg" type="submit">${c.contact.send} ↗</button>
+          <p id="form-msg" class="ok" hidden>${c.contact.thanks}</p>
+        </form>
+      </div>
     </div>
   </div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 ${c.footer}</span><span class="lang"><a class="${c.lang === 'fr' ? 'on' : ''}" href="../fr/" data-lang>FR</a><a class="${c.lang === 'en' ? 'on' : ''}" href="../en/" data-lang>EN</a></span><span>solutionblp.com</span></div></footer>
+<footer><div class="wrap"><span class="brand sm"><span class="mark" aria-hidden="true"></span>${c.name}</span><span class="lang"><a class="${c.lang === 'fr' ? 'on' : ''}" href="../fr/" data-lang>FR</a><a class="${c.lang === 'en' ? 'on' : ''}" href="../en/" data-lang>EN</a></span><span>© 2026 Bottom-Line Publishing · solutionblp.com</span></div></footer>
 
-<div class="preview" id="preview" hidden>
-  <b>Look:</b>
-  <button data-t="paper">Brand kit</button><button data-t="glass">Dark glass</button><button data-t="night">Emrique’s dark</button><button data-t="rugged">Rugged</button>
-</div>
+<a class="sticky-cta" id="sticky" href="#contact">${c.nav.cta} ↗</a>
 
 <script>
-// Language switch keeps your place on the page
-document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',()=>{a.href=a.getAttribute('href')+location.search+location.hash}));
-// Reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-// Mobile sticky button
-const st=document.getElementById('sticky'),hero=document.querySelector('.hero'),ct=document.getElementById('contact');
-function chk(){const h=hero.getBoundingClientRect().bottom<80,c=ct.getBoundingClientRect().top<innerHeight*.7;st.classList.toggle('show',h&&!c)}
-addEventListener('scroll',chk,{passive:true});chk();
-// Contact form (FormSubmit)
-const f=document.getElementById('contact-form');
-f.addEventListener('submit',e=>{e.preventDefault();const btn=f.querySelector('button');btn.disabled=true;btn.textContent=${JSON.stringify(c.contact.sending)};
-fetch('https://formsubmit.co/ajax/${FORM}',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
-.then(r=>r.json()).then(d=>{if(d.success!=='true'&&d.success!==true)throw 0;f.reset();btn.style.display='none';document.getElementById('form-msg').hidden=false})
-.catch(()=>{btn.disabled=false;btn.textContent=${JSON.stringify(c.contact.error)}})});
-// Preview bar to compare looks (hidden on the live domain)
-if(!/solutionblp\\.com$/.test(location.hostname)){const pv=document.getElementById('preview');pv.hidden=false;
-const mark=()=>pv.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===document.documentElement.dataset.theme));
-pv.querySelectorAll('button').forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('blp-theme',b.dataset.t)}catch(e){};mark()});mark()}
+const IDEAS=${JSON.stringify(c.ideas)};
+const SENDING=${JSON.stringify(c.contact.sending)},ERR=${JSON.stringify(c.contact.error)};
 </script>
+<script src="../js/site.js"></script>
 </body>
 </html>
 `;
+};
 
 for (const c of Object.values(T)) fs.writeFileSync(new URL(`./${c.lang}/index.html`, import.meta.url), page(c));
 console.log('Built en/index.html and fr/index.html');
