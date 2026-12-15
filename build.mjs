@@ -29,7 +29,6 @@ const T = {
       yours: 'Yours goes here',
       yoursSub: 'Whatever you’re picturing.',
     },
-    mocks: { invoice: 'Invoice', paid: 'Paid', timesheet: 'Timesheet', fromText: 'from texts', dispatch: 'Tomorrow', inspection: 'Inspection', due: 'SAAQ due in 12 days', receipt: 'Receipt', filed: 'Filed to job 218', quote: 'Quote', reminder: 'Reminder sent', change: 'Extra on site', approve: 'Approve', week: 'This week', owed: 'Still owed', photos: 'Job photos', stock: 'Van stock', route: 'Route', voice: 'Voice note', workorder: 'Work order created' },
     work: {
       eyebrow: 'Our work',
       h2: 'Already running in real businesses.',
@@ -95,7 +94,6 @@ const T = {
       yours: 'La vôtre va ici',
       yoursSub: 'Peu importe ce que vous imaginez.',
     },
-    mocks: { invoice: 'Facture', paid: 'Payée', timesheet: 'Feuille de temps', fromText: 'par texto', dispatch: 'Demain', inspection: 'Inspection', due: 'SAAQ dans 12 jours', receipt: 'Reçu', filed: 'Classé dans la job 218', quote: 'Soumission', reminder: 'Relance envoyée', change: 'Extra sur le chantier', approve: 'Approuver', week: 'Cette semaine', owed: 'À recevoir', photos: 'Photos de chantier', stock: 'Stock du camion', route: 'Trajet', voice: 'Note vocale', workorder: 'Bon de travail créé' },
     work: {
       eyebrow: 'Nos réalisations',
       h2: 'Déjà en marche dans de vraies entreprises.',
@@ -140,28 +138,13 @@ const T = {
   },
 };
 
-// Small app previews for the scrolling wall, drawn in HTML/CSS (no screenshots needed).
-const mocks = (m) => ({
-  invoice: `<div class="mk"><div class="mh"><b>${m.invoice} #1042</b><span class="pill ok">${m.paid} ✓</span></div><div class="ln"><i style="width:62%"></i><em>480,00</em></div><div class="ln"><i style="width:48%"></i><em>215,50</em></div><div class="ln"><i style="width:55%"></i><em>96,00</em></div><div class="tot"><span>Total</span><b>791,50 $</b></div></div>`,
-  timesheet: `<div class="mk"><div class="mh"><b>${m.timesheet}</b><span class="pill">${m.fromText}</span></div><div class="bub">7h → 15h30 · Tremblay</div><div class="bars sm">${[70, 85, 60, 90, 78].map((h) => `<i style="height:${h}%"></i>`).join('')}</div></div>`,
-  dispatch: `<div class="mk"><div class="mh"><b>${m.dispatch}</b><span class="pill">3</span></div><div class="cols"><div><span class="blk a"></span><span class="blk b"></span></div><div><span class="blk c"></span></div><div><span class="blk b"></span><span class="blk a"></span><span class="blk c"></span></div></div></div>`,
-  inspection: `<div class="mk"><div class="mh"><b>${m.inspection}</b><span class="pill warn">!</span></div><div class="chk on"><s></s><i style="width:60%"></i></div><div class="chk on"><s></s><i style="width:45%"></i></div><div class="chk"><s></s><i style="width:52%"></i></div><div class="foot">${m.due}</div></div>`,
-  receipt: `<div class="mk"><div class="mh"><b>${m.receipt}</b><span class="pill">IMG</span></div><div class="rcpt"><i></i><i></i><i></i><i style="width:40%"></i></div><div class="foot ok">→ ${m.filed}</div></div>`,
-  quote: `<div class="mk"><div class="mh"><b>${m.quote} #318</b><span class="pill">2 480 $</span></div><div class="tl"><span class="dot on"></span><i></i><span class="dot on"></span><i></i><span class="dot"></span></div><div class="foot">${m.reminder} ✓</div></div>`,
-  change: `<div class="mk"><div class="mh"><b>${m.change}</b><span class="pill">+180 $</span></div><div class="ln"><i style="width:70%"></i></div><div class="ln"><i style="width:40%"></i></div><button tabindex="-1">${m.approve}</button></div>`,
-  week: `<div class="mk"><div class="mh"><b>${m.week}</b><span class="pill ok">+12%</span></div><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:72%"></i><i style="height:95%"></i></div></div>`,
-  owed: `<div class="mk"><div class="mh"><b>${m.owed}</b><span class="pill warn">4</span></div><div class="ln"><i style="width:50%"></i><em>1 240 $</em></div><div class="ln"><i style="width:38%"></i><em>860 $</em></div><div class="ln"><i style="width:44%"></i><em>395 $</em></div></div>`,
-  photos: `<div class="mk"><div class="mh"><b>${m.photos}</b><span class="pill">24</span></div><div class="ph4"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`,
-  stock: `<div class="mk"><div class="mh"><b>${m.stock}</b><span class="pill">12</span></div><div class="meter"><i style="width:80%"></i></div><div class="meter"><i style="width:35%" class="lo"></i></div><div class="meter"><i style="width:60%"></i></div></div>`,
-  route: `<div class="mk"><div class="mh"><b>${m.route}</b><span class="pill">84 km</span></div><svg viewBox="0 0 200 70" class="map"><path d="M10 55 C 50 10, 90 70, 130 30 S 180 20, 190 12" /><circle cx="10" cy="55" r="4"/><circle cx="130" cy="30" r="4"/><circle cx="190" cy="12" r="4"/></svg></div>`,
-  voice: `<div class="mk"><div class="mh"><b>${m.voice}</b><span class="pill">0:14</span></div><div class="wave">${Array.from({ length: 22 }, (_, i) => `<i style="height:${20 + ((i * 37) % 70)}%"></i>`).join('')}</div><div class="foot ok">→ ${m.workorder}</div></div>`,
-});
+
+const brand = (c) => (c.lang === 'fr' ? 'Solutions <b>BLP</b>' : '<b>BLP</b> Solutions');
 
 const page = (c) => {
-  const M = mocks(c.mocks);
-  const keys = Object.keys(M);
-  const ORDERS = [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [10, 11, 12, 3, 6, 0, 9, 2, 5, 8], [7, 4, 1, 11, 8, 12, 2, 10, 6, 3]];
-  const row = (r) => { const cards = ORDERS[r].map((i) => M[keys[i]]).join(''); return cards + cards; };
+  // three rows of the idea list, each doubled so it loops without a seam
+  const third = Math.ceil(c.ideas.length / 3);
+  const row = (r) => { const words = c.ideas.slice(r * third, (r + 1) * third).map((w) => `<span>${w}</span>`).join(''); return words + words; };
   return `<!DOCTYPE html>
 <html lang="${c.lang}">
 <head>
@@ -175,16 +158,17 @@ const page = (c) => {
 <link rel="alternate" hreflang="x-default" href="${SITE}/en/">
 <meta property="og:title" content="${c.title}">
 <meta property="og:description" content="${c.description}">
-<meta name="theme-color" content="#070b1a">
+<meta name="theme-color" content="#05070b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../img/sky-night.jpg" media="(min-width:761px)">
 <link rel="stylesheet" href="../css/site.css">
 </head>
-<body>
+<body class="night">
 
 <header class="top"><nav>
-  <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>${c.name}</a>
+  <a class="brand" href="#top">${brand(c)}</a>
   <div class="links"><a href="#wall">${c.nav.wall}</a><a href="#work">${c.nav.work}</a><a href="#how">${c.nav.how}</a></div>
   <div class="right">
     <span class="lang"><a class="${c.lang === 'fr' ? 'on' : ''}" href="../fr/" data-lang>FR</a><a class="${c.lang === 'en' ? 'on' : ''}" href="../en/" data-lang>EN</a></span>
@@ -194,16 +178,17 @@ const page = (c) => {
 
 <main id="top">
   <section class="hero" id="hero">
+    <div class="photo" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
     <canvas id="sky" aria-hidden="true"></canvas>
-    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="ideas" id="ideas" aria-hidden="true"></div>
     <div class="hero-in">
-      <span class="eyebrow"><span class="pulse"></span>${c.hero.eyebrow}</span>
+      <span class="eyebrow">${c.hero.eyebrow}</span>
       <h1><span>${c.hero.h1[0]}</span><span>${c.hero.h1[1]}</span></h1>
       <p class="sub">${c.hero.sub}</p>
       <form class="launch" id="launch" autocomplete="off">
         <label for="idea">${c.hero.ask}</label>
-        <div class="field"><input id="idea" name="idea" placeholder="${c.hero.placeholder}" maxlength="160"><button class="btn" type="submit">${c.hero.launch} <span aria-hidden="true">↗</span></button></div>
+        <div class="field"><input id="idea" name="idea" placeholder="${c.hero.placeholder}" maxlength="160"><button class="btn" type="submit">${c.hero.launch}</button></div>
         <p class="launched" id="launched" hidden><a href="#contact">${c.hero.launched} ↓</a></p>
       </form>
       <a class="scroll" href="#wall">${c.hero.scroll} ↓</a>
@@ -229,12 +214,12 @@ const page = (c) => {
     <h2 class="rv">${c.work.h2}</h2>
     <p class="lead rv">${c.work.lead}</p>
     <div class="cases">
-      ${c.work.cases.map((k, i) => `<article class="case rv${i === 1 ? ' big' : ''}">
-        <div class="frame">${k.img ? `<img src="../img/${k.img}" alt="${k.name}" loading="lazy">` : `<span class="ph"><span class="star"></span>${k.name}<small>${c.work.shot}</small></span>`}</div>
+      ${c.work.cases.map((k, i) => `<article class="case rv">
+        <div class="frame">${k.img ? `<img src="../img/${k.img}" alt="${k.name}" loading="lazy">` : `<span class="ph">${k.name}<small>${c.work.shot}</small></span>`}</div>
         <div class="body"><small class="tag">${k.tag}</small><p class="q">${k.quote}</p><h3>${k.name}</h3><p>${k.body}</p>${k.link ? `<a class="textlink" href="${k.link}" target="_blank" rel="noopener">${k.linkLabel} ↗</a>` : ''}</div>
       </article>`).join('\n      ')}
     </div>
-    <p class="soon rv"><span class="pulse"></span>${c.work.soon}</p>
+    <p class="soon rv">${c.work.soon}</p>
   </div></section>
 
   <section id="how"><div class="wrap">
@@ -254,7 +239,6 @@ const page = (c) => {
 
   <section id="contact"><div class="wrap">
     <div class="cta rv">
-      <canvas id="sky2" aria-hidden="true"></canvas>
       <div class="cta-in">
         <span class="eyebrow">${c.contact.eyebrow}</span>
         <h2>${c.contact.h2}</h2>
@@ -268,7 +252,7 @@ const page = (c) => {
           <textarea name="message" id="message" placeholder="${c.contact.message}" required></textarea>
           <div class="two"><input name="name" placeholder="${c.contact.name}" autocomplete="name" required><input type="tel" name="phone" placeholder="${c.contact.phone}" autocomplete="tel" required></div>
           <input name="business" placeholder="${c.contact.business}" autocomplete="organization">
-          <button class="btn lg" type="submit">${c.contact.send} ↗</button>
+          <button class="btn lg" type="submit">${c.contact.send}</button>
           <p id="form-msg" class="ok" hidden>${c.contact.thanks}</p>
         </form>
       </div>
@@ -276,13 +260,16 @@ const page = (c) => {
   </div></section>
 </main>
 
-<footer><div class="wrap"><span class="brand sm"><span class="mark" aria-hidden="true"></span>${c.name}</span><span class="lang"><a class="${c.lang === 'fr' ? 'on' : ''}" href="../fr/" data-lang>FR</a><a class="${c.lang === 'en' ? 'on' : ''}" href="../en/" data-lang>EN</a></span><span>© 2026 Bottom-Line Publishing · solutionblp.com</span></div></footer>
+<footer><div class="wrap"><span class="brand">${brand(c)}</span><span class="lang"><a class="${c.lang === 'fr' ? 'on' : ''}" href="../fr/" data-lang>FR</a><a class="${c.lang === 'en' ? 'on' : ''}" href="../en/" data-lang>EN</a></span><span>© 2026 Bottom-Line Publishing · solutionblp.com</span></div></footer>
 
-<a class="sticky-cta" id="sticky" href="#contact">${c.nav.cta} ↗</a>
+<a class="sticky-cta" id="sticky" href="#contact">${c.nav.cta}</a>
+
+<!-- Preview only: remove before going live -->
+<div class="preview" role="group" aria-label="Sky"><button type="button" data-sky="night">Night</button><button type="button" data-sky="day">Day</button></div>
 
 <script>
 const IDEAS=${JSON.stringify(c.ideas)};
-const SENDING=${JSON.stringify(c.contact.sending)},ERR=${JSON.stringify(c.contact.error)};
+const SENDING=${JSON.stringify(c.contact.sending)},ERR=${JSON.stringify(c.contact.error)},BIZ=${JSON.stringify(c.contact.business)};
 </script>
 <script src="../js/site.js"></script>
 </body>
