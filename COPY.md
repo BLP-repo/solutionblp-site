@@ -7,19 +7,19 @@ The [brackets] say where each line appears.
 ## Top of the page
 
 **[Small line above the headline]**
-Custom software for Quebec trade, construction and transport businesses
+Custom software for Quebec construction, trades and transport businesses
 _FR: Logiciels sur mesure pour les entreprises de métiers, de construction et de transport au Québec_
 
 **[Headline]**
-If you can picture it, we can build it.
+If you feel like there's a more efficient way to run, there probably is, and we can build it.
 _FR: Si vous pouvez l’imaginer, on peut le bâtir._
 
 **[Under the headline]**
-The hours your office loses to paperwork are full of software nobody has built yet. Tell us what you wish worked differently, and we build it around how your business already runs.
+Most hours of office work spent every week can be saved with custom software that does the repetitive tasks while you just approve. Tell us what you wish worked differently, and we'll build it on top of how your business already runs.
 _FR: Les heures que votre bureau perd dans la paperasse sont pleines de logiciels que personne n’a encore bâtis. Dites-nous ce que vous aimeriez qui marche autrement, et on le bâtit autour de la façon dont votre entreprise roule déjà._
 
 **[Question above the box]**
-What do you wish your office could do?
+What idea would help your business run smoother?
 _FR: Qu’est-ce que vous aimeriez que votre bureau fasse?_
 
 **[Example inside the box]**
@@ -94,11 +94,11 @@ Ideas
 _FR: Idées_
 
 **[Title]**
-Every business runs differently. So does what we build.
+Every business runs differently, so we build specifically for how you operate.
 _FR: Chaque entreprise roule différemment. Ce qu’on bâtit aussi._
 
 **[Text]**
-These are a few of the things a trade or transport business could run on. None of them is a package. Each one starts with someone saying, “Is there a way to stop doing this by hand?”
+Here are a few solutions for day-to-day tasks. Each one begins with the question, “Is there a way to stop doing this all by hand?”
 _FR: Voici quelques-unes des choses sur lesquelles une entreprise de métiers ou de transport pourrait rouler. Aucune n’est un forfait. Chacune commence par quelqu’un qui demande : « Y a-tu moyen d’arrêter de faire ça à la main? »_
 
 **[Card under the scrolling ideas]**
@@ -108,15 +108,15 @@ _FR: La vôtre va ici / Peu importe ce que vous imaginez._
 ## Our work
 
 **[Small label]**
-Our work
+What we've built
 _FR: Nos réalisations_
 
 **[Title]**
-Already running in real businesses.
+Solutions already running inside real businesses.
 _FR: Déjà en marche dans de vraies entreprises._
 
 **[Text]**
-Each of these started as one sentence from the person doing the work.
+Each of these started with someone questioning how work gets done in their business.
 _FR: Chacune a commencé par une phrase de la personne qui fait le travail._
 
 **[PM Boss: type of business]**
@@ -166,7 +166,7 @@ How it works
 _FR: Comment ça marche_
 
 **[Title]**
-From one sentence to software you trust.
+From one idea to software you trust.
 _FR: D’une phrase à un logiciel en qui vous avez confiance._
 
 **[Step 1 title]**
@@ -194,7 +194,7 @@ We build and test in a safe copy, never in your live system or your accounting.
 _FR: On bâtit et on teste dans une copie, jamais dans votre système en direct ni dans votre comptabilité._
 
 **[Step 4 title]**
-It runs next to your old way
+We test with you, then implement
 _FR: Il roule à côté de votre ancienne façon_
 
 **[Step 4 text]**
@@ -202,7 +202,7 @@ Your old process stays until you trust the new one. Your people approve everythi
 _FR: Votre façon de faire reste en place tant que vous n’avez pas confiance dans la nouvelle. Vos employés approuvent tout, et on les forme nous-mêmes._
 
 **[Step 5 title]**
-We stay on, and dream up the next one
+We start on the next one
 _FR: On reste là, et on imagine la suite_
 
 **[Step 5 text]**
@@ -220,7 +220,7 @@ Two owners who build the software.
 _FR: Deux propriétaires qui bâtissent le logiciel._
 
 **[Text]**
-We’re Emrique Gauthier and Kurtis Sutton. We run businesses of our own, and we built our first software to get rid of our own paperwork. You deal with the two people building it, in French or English.
+We’re Emrique Gauthier and Kurtis Sutton. We've run service businesses of our own for 10+ years, and we built our own custom software apps to improve our processes. You work directly with two owners who understand the importance of simplicity, who build it for you themselves, and who work in French or English.
 _FR: On est Emrique Gauthier et Kurtis Sutton. On gère nos propres entreprises, et on a bâti nos premiers logiciels pour se débarrasser de notre propre paperasse. Vous faites affaire avec les deux personnes qui le bâtissent, en français ou en anglais._
 
 ## Contact

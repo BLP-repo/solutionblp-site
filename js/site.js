@@ -184,7 +184,23 @@
     } else show(el, 9000);
     msg.value = msg.value ? msg.value + '\n' + text : text; msg.classList.add('filled');
     $('#launched').hidden = false; input.value = '';
+    // let them watch it take off, then bring them down to the form with their idea already in it
+    setTimeout(() => {
+      const form = $('#contact-form'), first = [...form.querySelectorAll('input[required]')].find((i) => !i.value) || form.querySelector('button');
+      form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      setTimeout(() => { first.focus({ preventScroll: true }); $('#launched').hidden = true; }, reduce ? 0 : 900);
+    }, reduce ? 0 : 1600);
   });
+
+  // ---- The idea box shows a different example every few seconds ----
+  const base = input.getAttribute('placeholder'), eg = base.slice(0, base.indexOf(' ') + 1); // "e.g. " / "ex. "
+  const examples = [base, ...[...IDEAS].sort(() => Math.random() - 0.5).map((x) => eg + x)];
+  let ex = 0;
+  if (!reduce) setInterval(() => {
+    if (input.value || document.hidden) return;
+    input.classList.add('swap');
+    setTimeout(() => { ex = (ex + 1) % examples.length; input.setAttribute('placeholder', examples[ex]); input.classList.remove('swap'); }, 250);
+  }, 3000);
 
   // ---- Reveal on scroll ----
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
