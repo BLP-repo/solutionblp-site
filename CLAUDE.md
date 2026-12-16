@@ -4,7 +4,7 @@ BLP's public website. Plain static HTML, CSS and JS, no framework, no npm instal
 
 ## Going live
 
-Push to `main` and it is live on solutionblp.com about a minute later (GitHub Pages through the "Publish site" workflow in `.github/workflows/pages.yml`, repo `BLP-repo/solutionblp-site`). The workflow publishes only `index.html`, `CNAME`, `css/`, `js/`, `img/`, `en/` and `fr/`: a new top-level folder or page must be added to its copy line. There is no staging site: check locally first.
+Push to `main` and it is live on solutionblp.com about a minute later (GitHub Pages through the "Publish site" workflow in `.github/workflows/pages.yml`, repo `BLP-repo/solutionblp-site`). The main address is `www.solutionblp.com`; `solutionblp.com` redirects to it. That's set in the repo's Settings → Pages, which is what counts with this workflow (the `CNAME` file just matches it). The workflow publishes only `index.html`, `CNAME`, `css/`, `js/`, `img/`, `en/` and `fr/`: a new top-level folder or page must be added to its copy line. There is no staging site: check locally first.
 
 ## Changing the site
 
