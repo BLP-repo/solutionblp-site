@@ -4,7 +4,7 @@ BLP's public website. Plain static HTML, CSS and JS, no framework, no npm instal
 
 ## Going live
 
-Push to `main` and it is live on solutionblp.com about a minute later (GitHub Pages, repo `BLP-repo/solutionblp-site`, custom domain in `CNAME`). There is no staging site: check locally first.
+Push to `main` and it is live on solutionblp.com about a minute later (GitHub Pages through the "Publish site" workflow in `.github/workflows/pages.yml`, repo `BLP-repo/solutionblp-site`). The workflow publishes only `index.html`, `CNAME`, `css/`, `js/`, `img/`, `en/` and `fr/`: a new top-level folder or page must be added to its copy line. There is no staging site: check locally first.
 
 ## Changing the site
 
@@ -27,5 +27,4 @@ Push to `main` and it is live on solutionblp.com about a minute later (GitHub Pa
 
 - This repo is public. Never put passwords, tokens, client data or prices in it.
 - Writing style: plain full sentences, little copy, no clipped two-word slogans.
-- `_config.yml` keeps these notes, `COPY.md` and `build.mjs` from being served on the site. Add any new notes file there too.
 - Both Emrique and Kurtis work here: `git pull` before you start, and push when you are done.
