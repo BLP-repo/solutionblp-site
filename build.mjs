@@ -158,6 +158,13 @@ const page = (c) => {
 <link rel="alternate" hreflang="x-default" href="${SITE}/en/">
 <meta property="og:title" content="${c.title}">
 <meta property="og:description" content="${c.description}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE}/${c.lang}/">
+<meta property="og:image" content="${SITE}/img/og-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}/img/og-share.png">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <meta name="theme-color" content="#1d5fd1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

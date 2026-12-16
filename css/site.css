@@ -171,10 +171,6 @@ footer .brand{color:var(--text)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
-/* Preview only (local): switch between the night and day sky. Remove before going live. */
-.preview{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(10,12,18,.85);border:1px solid rgba(255,255,255,.15);font:600 .78rem var(--body);box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.preview button{border:0;background:transparent;color:rgba(255,255,255,.6);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
-.preview button.on{background:#fff;color:#05070b}
 
 .sticky-cta{display:none}
 @media(max-width:900px){.cases{grid-template-columns:1fr}}
@@ -195,7 +191,6 @@ footer .brand{color:var(--text)}
   .two{grid-template-columns:1fr}
   .cta{padding:60px 18px;border-radius:20px}
   .btn.lg{width:100%}
-  .preview{bottom:auto;top:64px;left:auto;right:12px}
   .sticky-cta{display:flex;position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:60;align-items:center;justify-content:center;padding:16px;border-radius:12px;background:var(--btn);color:var(--btnink);font-weight:600;box-shadow:0 10px 40px rgba(0,0,0,.4);transform:translateY(150%);transition:transform .35s}
   .sticky-cta.show{transform:none}
   footer{padding-bottom:100px}

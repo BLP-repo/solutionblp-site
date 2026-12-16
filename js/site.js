@@ -6,16 +6,14 @@
   const rnd = (a, b) => a + Math.random() * (b - a);
   const body = document.body;
 
-  // ---- Night or day sky. Default night; ?sky=day (or the preview switch) shows the day version. ----
+  // ---- Sky look. Day is the live look; ?sky=night still shows the night version for comparing. ----
   const asked = new URLSearchParams(location.search).get('sky');
   let mode = asked === 'day' || asked === 'night' ? asked : 'day';
   function setMode(m) {
     mode = m; body.classList.toggle('day', m === 'day'); body.classList.toggle('night', m !== 'day');
-    document.querySelectorAll('.preview button').forEach((b) => b.classList.toggle('on', b.dataset.sky === m));
     if (sky) sky.clear();
     box.querySelectorAll('.idea').forEach((e) => e.remove()); live = 0;
   }
-  document.querySelectorAll('.preview button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.sky)));
 
   // Language switch keeps your place (and the sky you picked)
   document.querySelectorAll('[data-lang]').forEach((a) => a.addEventListener('click', () => { a.href = a.getAttribute('href') + location.search + location.hash; }));
