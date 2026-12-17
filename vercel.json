@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "rm -rf _site && mkdir _site && cp -r index.html css js img en fr _site/",
+  "outputDirectory": "_site"
+}
