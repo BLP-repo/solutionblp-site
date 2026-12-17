@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solutions BLP | Si vous pouvez l’imaginer, on peut le bâtir</title>
-<meta name="description" content="Des logiciels sur mesure pour les entreprises de métiers, de construction et de transport au Québec. Dites-nous ce que vous aimeriez que votre bureau fasse, et on le bâtit.">
+<title>Solutions BLP | Logiciels sur mesure pour les métiers et le transport au Québec</title>
+<meta name="description" content="Des logiciels sur mesure pour les entreprises de métiers, de construction et de transport au Québec. Dites-nous ce que vous aimeriez arrêter de faire à la main, et on le bâtit.">
 <link rel="canonical" href="https://solutionblp.com/fr/">
 <link rel="alternate" hreflang="en" href="https://solutionblp.com/en/">
 <link rel="alternate" hreflang="fr" href="https://solutionblp.com/fr/">
 <link rel="alternate" hreflang="x-default" href="https://solutionblp.com/en/">
-<meta property="og:title" content="Solutions BLP | Si vous pouvez l’imaginer, on peut le bâtir">
-<meta property="og:description" content="Des logiciels sur mesure pour les entreprises de métiers, de construction et de transport au Québec. Dites-nous ce que vous aimeriez que votre bureau fasse, et on le bâtit.">
+<meta property="og:title" content="Solutions BLP | Logiciels sur mesure pour les métiers et le transport au Québec">
+<meta property="og:description" content="Des logiciels sur mesure pour les entreprises de métiers, de construction et de transport au Québec. Dites-nous ce que vous aimeriez arrêter de faire à la main, et on le bâtit.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://solutionblp.com/fr/">
 <meta property="og:image" content="https://solutionblp.com/img/og-share.png">
@@ -18,102 +18,106 @@
 <meta name="twitter:image" content="https://solutionblp.com/img/og-share.png">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="apple-touch-icon" href="../img/favicon.png">
-<meta name="theme-color" content="#1d5fd1">
+<meta name="theme-color" content="#0d4fb8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="../img/sky-day.jpg" media="(min-width:761px)">
 <link rel="stylesheet" href="../css/site.css">
 </head>
-<body class="day">
+<body>
 
-<header class="top"><nav>
+<header class="top" id="top-bar"><nav>
   <a class="brand" href="#top">Solutions <b>BLP</b></a>
-  <div class="links"><a href="#wall">Idées</a><a href="#work">Réalisations</a><a href="#how">Comment ça marche</a></div>
+  <div class="links"><a href="#wall">Idées</a><a href="#work">Réalisations</a><a href="#how">Notre façon de faire</a><a href="#about">Qui on est</a></div>
   <div class="right">
     <span class="lang"><a class="on" href="../fr/" data-lang>FR</a><a class="" href="../en/" data-lang>EN</a></span>
-    <a class="btn sm" href="#contact">Parlez-nous de votre idée</a>
+    <a class="btn sm cta-top" href="#contact">Parlez-nous de votre idée</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu" data-open="Menu" data-close="Fermer"><span></span><span></span></button>
   </div>
-</nav></header>
+</nav>
+<div class="mnav" id="mnav">
+  <div class="mlinks"><a href="#wall">Idées</a><a href="#work">Réalisations</a><a href="#how">Notre façon de faire</a><a href="#about">Qui on est</a></div>
+  <a class="btn lg" href="#contact">Parlez-nous de votre idée</a>
+  <span class="lang"><a class="on" href="../fr/" data-lang>FR</a><a class="" href="../en/" data-lang>EN</a></span>
+</div></header>
 
 <main id="top">
   <section class="hero" id="hero">
     <div class="photo" aria-hidden="true"></div>
     <div class="shade" aria-hidden="true"></div>
-    <canvas id="sky" aria-hidden="true"></canvas>
     <div class="ideas" id="ideas" aria-hidden="true"></div>
-    <div class="hero-in">
-      <span class="eyebrow">Logiciels sur mesure pour les entreprises de construction, de métiers et de transport au Québec</span>
-      <h1><span>Si vous sentez qu’il y a une façon plus efficace de rouler,</span><span>il y en a probablement une, et on peut la <em>bâtir.</em></span></h1>
-      <p class="sub">La plupart des heures passées chaque semaine sur le travail de bureau peuvent être sauvées avec un logiciel sur mesure qui fait les tâches répétitives pendant que vous ne faites qu’approuver. Dites-nous ce que vous aimeriez qui marche autrement, et on le bâtit par-dessus la façon dont votre entreprise roule déjà.</p>
+    <div class="hero-in" id="hero-in">
+      <span class="eyebrow">Logiciels sur mesure pour les métiers, la construction et le transport au Québec</span>
+      <h1>La technologie avance. <em>Vos façons de faire devraient suivre.</em></h1>
+      <p class="sub">On bâtit des logiciels autour de la façon dont votre entreprise fonctionne déjà. Ils s’occupent du travail de bureau répétitif, et vous n’avez qu’à approuver.</p>
       <form class="launch" id="launch" autocomplete="off">
-        <label for="idea">Quelle idée aiderait votre entreprise à rouler plus facilement?</label>
-        <div class="field"><input id="idea" name="idea" placeholder="ex. Mes gars textent leurs heures et ça remplit la feuille de temps" maxlength="160"><button class="btn" type="submit">Lancez-la</button></div>
-        <p class="launched" id="launched" hidden><a href="#contact">Excellent. On vous amène au formulaire… ↓</a></p>
+        <label for="idea">Qu’est-ce que vous aimeriez arrêter de faire à la main?</label>
+        <div class="field"><input id="idea" name="idea" placeholder="ex. Mes gars textent leurs heures et ça remplit la feuille de temps" maxlength="160"><button class="btn" type="submit">Bâtissons-le</button></div>
+        <p class="launched" id="launched" hidden><a href="#contact">Bonne idée. On vous amène au formulaire… ↓</a></p>
       </form>
-      <a class="scroll" href="#wall">Ou descendez pour voir ce qui est possible ↓</a>
     </div>
   </section>
 
   <section id="wall" class="wall-sec">
     <div class="wrap head">
       <span class="eyebrow rv">Idées</span>
-      <h2 class="rv">Chaque entreprise roule différemment, alors on bâtit selon votre façon de fonctionner.</h2>
-      <p class="lead rv">Voici quelques solutions pour les tâches de tous les jours. Chacune commence par la question : « Y a-tu moyen d’arrêter de faire tout ça à la main? »</p>
+      <h2 class="rv">Chaque entreprise fonctionne différemment, alors on bâtit selon votre façon de travailler.</h2>
+      <p class="lead rv">Voici quelques tâches qu’on peut vous enlever. Chacune a commencé par quelqu’un qui s’est demandé s’il y avait moyen d’arrêter de la faire à la main.</p>
     </div>
     <div class="wall" aria-hidden="true">
-      <div class="row"><div class="track a"><span>Textez vos heures, recevez la feuille de temps</span><span>Une soumission à partir d’une photo</span><span>Des factures qui se relancent toutes seules</span><span>Rappels d’inspection SAAQ</span><span>Reçus classés dans la bonne job</span><span>Des extras qui se facturent</span><span>Un écran pour toutes vos jobs</span><span>Répartition par texto</span><span>Entretien préventif par camion</span><span>Notes vocales en bons de travail</span><span>Avenants signés sur le chantier</span><span>Liste de matériel à partir de la soumission</span><span>Rapports de chantier quotidiens</span><span>Lien de paiement sur chaque facture</span><span>Textez vos heures, recevez la feuille de temps</span><span>Une soumission à partir d’une photo</span><span>Des factures qui se relancent toutes seules</span><span>Rappels d’inspection SAAQ</span><span>Reçus classés dans la bonne job</span><span>Des extras qui se facturent</span><span>Un écran pour toutes vos jobs</span><span>Répartition par texto</span><span>Entretien préventif par camion</span><span>Notes vocales en bons de travail</span><span>Avenants signés sur le chantier</span><span>Liste de matériel à partir de la soumission</span><span>Rapports de chantier quotidiens</span><span>Lien de paiement sur chaque facture</span></div></div>
-      <div class="row"><div class="track b"><span>Qui me doit encore de l’argent?</span><span>Photos de chantier classées par adresse</span><span>Reçus d’essence dans les livres</span><span>L’horaire des gars pour demain</span><span>Suivi des garanties</span><span>Listes de sécurité sur le téléphone</span><span>Comparateur de prix fournisseurs</span><span>Feuilles de temps vers la paie</span><span>Des soumissions qui font leur suivi</span><span>Portail client</span><span>Registre de location d’équipement</span><span>Inventaire dans le camion</span><span>Kilométrage par job</span><span>Photos avant-après au client</span><span>Qui me doit encore de l’argent?</span><span>Photos de chantier classées par adresse</span><span>Reçus d’essence dans les livres</span><span>L’horaire des gars pour demain</span><span>Suivi des garanties</span><span>Listes de sécurité sur le téléphone</span><span>Comparateur de prix fournisseurs</span><span>Feuilles de temps vers la paie</span><span>Des soumissions qui font leur suivi</span><span>Portail client</span><span>Registre de location d’équipement</span><span>Inventaire dans le camion</span><span>Kilométrage par job</span><span>Photos avant-après au client</span></div></div>
-      <div class="row"><div class="track c"><span>Les chiffres de la semaine pour le boss</span><span>Renouvellement de permis et de licences</span><span>Connaissements sans rien retaper</span><span>Registres des chauffeurs au même endroit</span><span>Factures de sous-traitants jumelées aux jobs</span><span>Des retenues jamais oubliées</span><span>Demandes de clients dans le calendrier</span><span>Estimations en deux minutes</span><span>Suivi des outils empruntés</span><span>Appels de service réservés par texto</span><span>Rappels d’entretien saisonnier</span><span>QuickBooks sans la saisie</span><span>Les chiffres de la semaine pour le boss</span><span>Renouvellement de permis et de licences</span><span>Connaissements sans rien retaper</span><span>Registres des chauffeurs au même endroit</span><span>Factures de sous-traitants jumelées aux jobs</span><span>Des retenues jamais oubliées</span><span>Demandes de clients dans le calendrier</span><span>Estimations en deux minutes</span><span>Suivi des outils empruntés</span><span>Appels de service réservés par texto</span><span>Rappels d’entretien saisonnier</span><span>QuickBooks sans la saisie</span></div></div>
+      <div class="row"><div class="track a"><span>Textez vos heures, recevez la feuille de temps</span><span>Une soumission à partir d’une photo</span><span>Des factures qui font leur propre suivi</span><span>Rappels d’inspection SAAQ</span><span>Reçus classés dans le bon chantier</span><span>Des extras qui sont vraiment facturés</span><span>Tous vos chantiers sur un écran</span><span>Répartition par texto</span><span>Entretien préventif pour chaque camion</span><span>Notes vocales qui deviennent des bons de travail</span><span>Avenants signés sur le chantier</span><span>Liste de matériel à partir de la soumission</span><span>Rapports de chantier quotidiens en français et en anglais</span><span>Un lien de paiement sur chaque facture</span><span>Textez vos heures, recevez la feuille de temps</span><span>Une soumission à partir d’une photo</span><span>Des factures qui font leur propre suivi</span><span>Rappels d’inspection SAAQ</span><span>Reçus classés dans le bon chantier</span><span>Des extras qui sont vraiment facturés</span><span>Tous vos chantiers sur un écran</span><span>Répartition par texto</span><span>Entretien préventif pour chaque camion</span><span>Notes vocales qui deviennent des bons de travail</span><span>Avenants signés sur le chantier</span><span>Liste de matériel à partir de la soumission</span><span>Rapports de chantier quotidiens en français et en anglais</span><span>Un lien de paiement sur chaque facture</span></div></div>
+      <div class="row"><div class="track b"><span>Qui me doit encore de l’argent?</span><span>Photos de chantier classées par adresse</span><span>Reçus d’essence directement dans les livres</span><span>L’horaire de l’équipe pour demain</span><span>Suivi des garanties</span><span>Listes de sécurité sur le téléphone</span><span>Comparateur de prix des fournisseurs</span><span>Feuilles de temps directement à la paie</span><span>Des soumissions qui font leur propre suivi</span><span>Un portail pour vos clients</span><span>Registre de location d’équipement</span><span>L’inventaire du camion</span><span>Kilométrage par chantier</span><span>Photos avant et après pour le client</span><span>Qui me doit encore de l’argent?</span><span>Photos de chantier classées par adresse</span><span>Reçus d’essence directement dans les livres</span><span>L’horaire de l’équipe pour demain</span><span>Suivi des garanties</span><span>Listes de sécurité sur le téléphone</span><span>Comparateur de prix des fournisseurs</span><span>Feuilles de temps directement à la paie</span><span>Des soumissions qui font leur propre suivi</span><span>Un portail pour vos clients</span><span>Registre de location d’équipement</span><span>L’inventaire du camion</span><span>Kilométrage par chantier</span><span>Photos avant et après pour le client</span></div></div>
+      <div class="row"><div class="track c"><span>Les chiffres de la semaine pour le propriétaire</span><span>Renouvellement des permis et des licences</span><span>Connaissements sans rien retaper</span><span>Registres des chauffeurs au même endroit</span><span>Factures de sous-traitants jumelées aux chantiers</span><span>Des retenues jamais oubliées</span><span>Nouveaux clients directement dans le calendrier</span><span>Des estimations en deux minutes</span><span>Qui a quel outil</span><span>Appels de service réservés par texto</span><span>Rappels d’entretien saisonnier</span><span>QuickBooks sans la saisie</span><span>Les chiffres de la semaine pour le propriétaire</span><span>Renouvellement des permis et des licences</span><span>Connaissements sans rien retaper</span><span>Registres des chauffeurs au même endroit</span><span>Factures de sous-traitants jumelées aux chantiers</span><span>Des retenues jamais oubliées</span><span>Nouveaux clients directement dans le calendrier</span><span>Des estimations en deux minutes</span><span>Qui a quel outil</span><span>Appels de service réservés par texto</span><span>Rappels d’entretien saisonnier</span><span>QuickBooks sans la saisie</span></div></div>
     </div>
-    <div class="wrap"><a class="yours rv" href="#contact"><span class="plus">+</span><span><b>La vôtre va ici</b><small>Peu importe ce que vous imaginez.</small></span><span class="arr">→</span></a></div>
+    <div class="wrap"><a class="yours rv" href="#contact"><span class="plus">+</span><span><b>La vôtre va ici</b><small>Dites-nous ce que vous imaginez.</small></span><span class="arr">→</span></a></div>
   </section>
 
   <section id="work"><div class="wrap">
-    <span class="eyebrow rv">Ce qu’on a bâti</span>
-    <h2 class="rv">Des solutions déjà en marche dans de vraies entreprises.</h2>
-    <p class="lead rv">Chacune a commencé par quelqu’un qui s’est questionné sur la façon dont le travail se fait dans son entreprise.</p>
+    <span class="eyebrow rv">Réalisations</span>
+    <h2 class="rv">Des logiciels qui roulent déjà dans de vraies entreprises.</h2>
+    <p class="lead rv">Chacun est parti d’un propriétaire qui en avait assez de faire une tâche à la main.</p>
     <div class="cases">
       <article class="case rv">
         <div class="frame"><span class="ph">PM Boss<small>Capture d’écran à venir</small></span></div>
-        <div class="body"><small class="tag">Camionnage</small><p class="q">« Je suis l’entretien de mon camion dans un calepin. »</p><h3>PM Boss</h3><p>Maintenant, le chauffeur parle à l’app après chaque job. Elle enregistre le travail, suit le prochain entretien préventif et l’inspection SAAQ, et rédige le rapport.</p><a class="textlink" href="https://pmboss.app" target="_blank" rel="noopener">pmboss.app ↗</a></div>
+        <div class="body"><small class="tag">Camionnage</small><p class="q">« Je note l’entretien de mon camion dans un calepin. »</p><h3>PM Boss</h3><p>Maintenant, le chauffeur parle à l’application après chaque travail. Elle note ce qui a été fait, suit le prochain entretien préventif et l’inspection SAAQ, et rédige le rapport.</p><a class="textlink" href="https://pmboss.app" target="_blank" rel="noopener">pmboss.app ↗</a></div>
       </article>
       <article class="case rv">
         <div class="frame"><img src="../img/sosmaison-dashboard.jpg" alt="SOS Maison Ops Center" loading="lazy"></div>
-        <div class="body"><small class="tag">Services résidentiels</small><p class="q">« On paie pour un logiciel qu’on ne peut pas changer. »</p><h3>SOS Maison Ops Center</h3><p>Soumissions, jobs, paiements et clients sont maintenant au même endroit, dans un logiciel qui appartient à l’entreprise, avec des rappels qui partent tout seuls.</p></div>
+        <div class="body"><small class="tag">Services résidentiels</small><p class="q">« On paie pour un logiciel qu’on ne peut pas modifier. »</p><h3>SOS Maison Ops Center</h3><p>Les soumissions, les travaux, les paiements et les clients sont maintenant au même endroit, dans un logiciel qui appartient à l’entreprise, avec des rappels qui partent tout seuls.</p></div>
       </article>
       <article class="case rv">
         <div class="frame"><span class="ph">Presto Polish<small>Capture d’écran à venir</small></span></div>
-        <div class="body"><small class="tag">Polissage de métal</small><p class="q">« Les factures me mangent mes soirées. »</p><h3>Presto Polish</h3><p>La facturation prenait environ cinq heures par semaine dans Excel. Maintenant, les propriétaires envoient une facture de leur téléphone, sur le chantier, en à peu près deux minutes.</p></div>
+        <div class="body"><small class="tag">Polissage de métal</small><p class="q">« Les factures me mangent mes soirées. »</p><h3>Presto Polish</h3><p>La facturation prenait environ cinq heures par semaine dans Excel. Maintenant, les propriétaires envoient une facture de leur téléphone, directement sur le chantier, en environ deux minutes.</p></div>
       </article>
     </div>
-    <p class="soon rv">D’autres s’en viennent. On bâtit en ce moment pour quelques autres entreprises de métiers.</p>
+    <p class="soon rv">On bâtit en ce moment pour quelques autres entreprises de métiers.</p>
   </div></section>
 
   <section id="how"><div class="wrap">
-    <span class="eyebrow rv">Comment ça marche</span>
-    <h2 class="rv">D’une idée à un logiciel en qui vous avez confiance.</h2>
+    <span class="eyebrow rv">Notre façon de faire</span>
+    <h2 class="rv">D’une idée à un logiciel en qui votre équipe a confiance.</h2>
     <ol class="steps" id="steps">
       <svg class="thread" aria-hidden="true" preserveAspectRatio="none"><path id="thread" /></svg>
-      <li class="rv"><span class="node"><span>1</span></span><div><h3>On vient s’asseoir avec vous</h3><p>Trente minutes avec la personne qui fait votre paperasse, à regarder une vraie job passer du début jusqu’à la facture. C’est gratuit, et on vous dit honnêtement ce qu’on pourrait lui enlever des mains.</p></div></li>
-      <li class="rv"><span class="node"><span>2</span></span><div><h3>Vous voyez une démo</h3><p>Quelques jours plus tard, vous le voyez fonctionner sur des documents qui ressemblent aux vôtres, avant de vous engager.</p></div></li>
-      <li class="rv"><span class="node"><span>3</span></span><div><h3>On le bâtit en morceaux</h3><p>On bâtit et on teste dans une copie, jamais dans votre système en direct ni dans votre comptabilité.</p></div></li>
-      <li class="rv"><span class="node"><span>4</span></span><div><h3>On teste avec vous, puis on met en place</h3><p>Votre façon de faire reste en place tant que vous n’avez pas confiance dans la nouvelle. Vos employés approuvent tout, et on les forme nous-mêmes.</p></div></li>
-      <li class="rv"><span class="node"><span>5</span></span><div><h3>On commence la prochaine</h3><p>On garde le tout en marche et on l’ajuste à mesure que vous grandissez. Ensuite, on regarde la prochaine chose à vous enlever des mains.</p></div></li>
+      <li class="rv"><span class="node"><span>1</span></span><div><h3>On s’assoit avec vous</h3><p>On passe trente minutes avec la personne qui fait votre paperasse, et on suit un vrai contrat du début jusqu’à la facture. C’est gratuit, et on vous dit honnêtement ce qu’on peut lui enlever.</p></div></li>
+      <li class="rv"><span class="node"><span>2</span></span><div><h3>Vous voyez une démo</h3><p>Quelques jours plus tard, vous le voyez fonctionner avec des documents comme les vôtres, avant de vous engager.</p></div></li>
+      <li class="rv"><span class="node"><span>3</span></span><div><h3>On le bâtit petit à petit</h3><p>On bâtit et on teste sur une copie, jamais dans votre système en place ni dans votre comptabilité.</p></div></li>
+      <li class="rv"><span class="node"><span>4</span></span><div><h3>On le teste avec vous, puis on fait la transition</h3><p>Votre façon de faire actuelle reste en place tant que vous n’avez pas confiance dans la nouvelle. Votre équipe approuve tout, et on la forme nous-mêmes.</p></div></li>
+      <li class="rv"><span class="node"><span>5</span></span><div><h3>On s’en occupe</h3><p>On s’occupe du logiciel et on l’ajuste à mesure que vous grandissez. Ensuite, on regarde la prochaine tâche à vous enlever.</p></div></li>
     </ol>
   </div></section>
 
   <section id="about"><div class="wrap about">
     <span class="eyebrow rv">Qui on est</span>
-    <h2 class="rv">Deux propriétaires qui bâtissent le logiciel.</h2>
-    <p class="rv">On est <strong>Emrique Gauthier</strong> et <strong>Kurtis Sutton</strong>. On gère nos propres entreprises de services depuis plus de 10 ans, et on a bâti nos propres applications sur mesure pour améliorer nos façons de faire. Vous travaillez directement avec deux propriétaires qui comprennent l’importance de la simplicité, qui bâtissent le logiciel pour vous eux-mêmes, et qui travaillent en français ou en anglais.</p>
+    <h2 class="rv">Deux propriétaires qui bâtissent eux-mêmes le logiciel.</h2>
+    <p class="rv">On est <strong>Emrique Gauthier</strong> et <strong>Kurtis Sutton</strong>. On gère nos propres entreprises de services depuis plus de 10 ans, et on a bâti nos propres logiciels pour mieux les faire rouler. Vous faites affaire directement avec nous deux, en français ou en anglais, de la première rencontre jusqu’au jour où tout roule.</p>
   </div></section>
 
   <section id="contact"><div class="wrap">
     <div class="cta rv">
       <div class="cta-in">
         <span class="eyebrow">À vous</span>
-        <h2>Dites-nous l’idée. On vous dit comment on la bâtirait.</h2>
+        <h2>Dites-nous votre idée. On vous dit comment on la bâtirait.</h2>
         <p>Quelques lignes suffisent. On vous répond en un jour ouvrable.</p>
         <form id="contact-form" method="POST" action="https://formsubmit.co/agenceblp1@gmail.com">
           <input type="hidden" name="_cc" value="info@bottomline.marketing">
@@ -121,7 +125,7 @@
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-          <textarea name="message" id="message" placeholder="Qu’est-ce que vous aimeriez que votre bureau fasse?" required></textarea>
+          <textarea name="message" id="message" placeholder="Qu’est-ce que vous aimeriez arrêter de faire à la main?" required></textarea>
           <div class="two"><input name="name" placeholder="Votre nom" autocomplete="name" required><input type="tel" name="phone" placeholder="Téléphone" autocomplete="tel" required></div>
           <input name="business" placeholder="Nom de l’entreprise" autocomplete="organization">
           <button class="btn lg" type="submit">Envoyer mon idée</button>
@@ -137,8 +141,8 @@
 <a class="sticky-cta" id="sticky" href="#contact">Parlez-nous de votre idée</a>
 
 <script>
-const IDEAS=["Textez vos heures, recevez la feuille de temps","Une soumission à partir d’une photo","Des factures qui se relancent toutes seules","Rappels d’inspection SAAQ","Reçus classés dans la bonne job","Des extras qui se facturent","Un écran pour toutes vos jobs","Répartition par texto","Entretien préventif par camion","Notes vocales en bons de travail","Avenants signés sur le chantier","Liste de matériel à partir de la soumission","Rapports de chantier quotidiens","Lien de paiement sur chaque facture","Qui me doit encore de l’argent?","Photos de chantier classées par adresse","Reçus d’essence dans les livres","L’horaire des gars pour demain","Suivi des garanties","Listes de sécurité sur le téléphone","Comparateur de prix fournisseurs","Feuilles de temps vers la paie","Des soumissions qui font leur suivi","Portail client","Registre de location d’équipement","Inventaire dans le camion","Kilométrage par job","Photos avant-après au client","Les chiffres de la semaine pour le boss","Renouvellement de permis et de licences","Connaissements sans rien retaper","Registres des chauffeurs au même endroit","Factures de sous-traitants jumelées aux jobs","Des retenues jamais oubliées","Demandes de clients dans le calendrier","Estimations en deux minutes","Suivi des outils empruntés","Appels de service réservés par texto","Rappels d’entretien saisonnier","QuickBooks sans la saisie"];
-const SENDING="Envoi…",ERR="Oups, réessayez",BIZ="Nom de l’entreprise";
+const IDEAS=["Textez vos heures, recevez la feuille de temps","Une soumission à partir d’une photo","Des factures qui font leur propre suivi","Rappels d’inspection SAAQ","Reçus classés dans le bon chantier","Des extras qui sont vraiment facturés","Tous vos chantiers sur un écran","Répartition par texto","Entretien préventif pour chaque camion","Notes vocales qui deviennent des bons de travail","Avenants signés sur le chantier","Liste de matériel à partir de la soumission","Rapports de chantier quotidiens en français et en anglais","Un lien de paiement sur chaque facture","Qui me doit encore de l’argent?","Photos de chantier classées par adresse","Reçus d’essence directement dans les livres","L’horaire de l’équipe pour demain","Suivi des garanties","Listes de sécurité sur le téléphone","Comparateur de prix des fournisseurs","Feuilles de temps directement à la paie","Des soumissions qui font leur propre suivi","Un portail pour vos clients","Registre de location d’équipement","L’inventaire du camion","Kilométrage par chantier","Photos avant et après pour le client","Les chiffres de la semaine pour le propriétaire","Renouvellement des permis et des licences","Connaissements sans rien retaper","Registres des chauffeurs au même endroit","Factures de sous-traitants jumelées aux chantiers","Des retenues jamais oubliées","Nouveaux clients directement dans le calendrier","Des estimations en deux minutes","Qui a quel outil","Appels de service réservés par texto","Rappels d’entretien saisonnier","QuickBooks sans la saisie"];
+const SENDING="Envoi…",ERR="Une erreur est survenue. Veuillez réessayer.",BIZ="Nom de l’entreprise";
 </script>
 <script src="../js/site.js"></script>
 </body>
