@@ -4,7 +4,7 @@ BLP's public website. Plain static HTML, CSS and JS, no framework, no npm instal
 
 ## Going live
 
-Push to `main` and it is live on https://solutionblp.com about a minute later. Hosting is **Vercel**, BLP team (Pro plan), project `solutionblp-site`, connected to this GitHub repo. `vercel.json` publishes only `index.html`, `css/`, `js/`, `img/`, `en/` and `fr/`: a new top-level folder or page must be added to its build command. Every push to another branch gets its own preview link in Vercel (behind a Vercel login). DNS is at GoDaddy: `@` A records to Vercel (216.150.1.1, 216.150.16.1) and `www` a CNAME to Vercel. GitHub Pages is no longer used. There is no staging site: check locally first.
+Push to `main` and it is live on https://solutionblp.com about a minute later. Hosting is **Vercel**, BLP team (Pro plan), project `solutionblp-site`, connected to this GitHub repo. `vercel.json` publishes only `index.html`, `css/`, `js/`, `img/`, `en/` and `fr/`: a new top-level folder or page must be added to its build command. Every push to another branch gets its own preview link in Vercel (behind a Vercel login). DNS is at GoDaddy: `@` A records to Vercel (216.150.1.1, 216.150.16.1) and `www` a CNAME to Vercel. GitHub Pages is no longer used. Check locally or on a branch preview before pushing to `main`.
 
 ## Changing the site
 
