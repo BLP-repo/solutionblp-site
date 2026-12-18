@@ -244,8 +244,8 @@ const page = (c) => {
     <span class="eyebrow rv">${c.about.eyebrow}</span>
     <h2 class="rv">${c.about.h2}</h2>
     <div class="about-row">
+      <img class="about-photo rv" src="../img/emrique-kurtis.jpg" alt="${c.about.photoAlt}" width="883" height="1104" loading="lazy">
       <p class="rv">${c.about.body}</p>
-      <img class="about-photo rv" src="../img/emrique-kurtis.jpg" alt="${c.about.photoAlt}" width="883" height="689" loading="lazy">
     </div>
   </div></section>
 
