@@ -47,12 +47,12 @@ Custom software for Quebec trades, construction and transport
 _FR: Logiciels sur mesure pour les métiers, la construction et le transport au Québec_
 
 **[hero › h1]**  
-Tech is moving forward. Your processes should too.  
-_FR: La technologie avance. Vos façons de faire devraient suivre._
+We learn exactly how your business runs and make it simpler and more efficient.  
+_FR: On apprend exactement comment votre entreprise roule, et on la rend plus simple et plus efficace._
 
 **[hero › sub]**  
-We build software around the way your business already runs. It takes care of the repetitive office work, and you just approve.  
-_FR: On bâtit des logiciels autour de la façon dont votre entreprise fonctionne déjà. Ils s’occupent du travail de bureau répétitif, et vous n’avez qu’à approuver._
+By building custom software around the way you already work. It takes care of the repetitive office work, and you just approve.  
+_FR: En bâtissant des logiciels sur mesure autour de votre façon de travailler. Ils s’occupent du travail de bureau répétitif, et vous n’avez qu’à approuver._
 
 **[hero › ask]**  
 What would you like to stop doing by hand?  

@@ -14,8 +14,8 @@ const T = {
     nav: { wall: 'Ideas', work: 'Our work', how: 'How it works', about: 'About us', cta: 'Tell us your idea', menu: 'Menu', close: 'Close' },
     hero: {
       eyebrow: 'Custom software for Quebec trades, construction and transport',
-      h1: 'Tech is moving forward. <em>Your processes should too.</em>',
-      sub: 'We build software around the way your business already runs. It takes care of the repetitive office work, and you just approve.',
+      h1: 'We learn exactly how your business runs and <em>make it simpler and more efficient.</em>',
+      sub: 'By building custom software around the way you already work. It takes care of the repetitive office work, and you just approve.',
       ask: 'What would you like to stop doing by hand?',
       placeholder: 'e.g. My crew texts their hours and it fills the timesheet',
       launch: 'Let’s build it',
@@ -78,8 +78,8 @@ const T = {
     nav: { wall: 'Idées', work: 'Réalisations', how: 'Notre façon de faire', about: 'Qui on est', cta: 'Parlez-nous de votre idée', menu: 'Menu', close: 'Fermer' },
     hero: {
       eyebrow: 'Logiciels sur mesure pour les métiers, la construction et le transport au Québec',
-      h1: 'La technologie avance. <em>Vos façons de faire devraient suivre.</em>',
-      sub: 'On bâtit des logiciels autour de la façon dont votre entreprise fonctionne déjà. Ils s’occupent du travail de bureau répétitif, et vous n’avez qu’à approuver.',
+      h1: 'On apprend exactement comment votre entreprise roule, et <em>on la rend plus simple et plus efficace.</em>',
+      sub: 'En bâtissant des logiciels sur mesure autour de votre façon de travailler. Ils s’occupent du travail de bureau répétitif, et vous n’avez qu’à approuver.',
       ask: 'Qu’est-ce que vous aimeriez arrêter de faire à la main?',
       placeholder: 'ex. Mes gars textent leurs heures et ça remplit la feuille de temps',
       launch: 'Bâtissons-le',
