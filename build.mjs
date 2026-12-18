@@ -58,6 +58,7 @@ const T = {
     about: {
       eyebrow: 'Who we are',
       h2: 'Two owners who build the software.',
+      photoAlt: 'Emrique Gauthier and Kurtis Sutton, the two owners of BLP Solutions',
       body: 'We’re <strong>Emrique Gauthier</strong> and <strong>Kurtis Sutton</strong>. We’ve run service businesses of our own for 10+ years, and we built our own custom software apps to improve our processes. You work directly with two owners who understand the importance of simplicity, who build it for you themselves, and who work in French or English.',
     },
     contact: {
@@ -123,6 +124,7 @@ const T = {
     about: {
       eyebrow: 'Qui on est',
       h2: 'Deux propriétaires qui bâtissent le logiciel.',
+      photoAlt: 'Emrique Gauthier et Kurtis Sutton, les deux propriétaires de Solutions BLP',
       body: 'On est <strong>Emrique Gauthier</strong> et <strong>Kurtis Sutton</strong>. On gère nos propres entreprises de services depuis plus de 10 ans, et on a bâti nos propres applications sur mesure pour améliorer nos façons de faire. Vous travaillez directement avec deux propriétaires qui comprennent l’importance de la simplicité, qui bâtissent le logiciel pour vous eux-mêmes, et qui travaillent en français ou en anglais.',
     },
     contact: {
@@ -239,9 +241,12 @@ const page = (c) => {
   </div></section>
 
   <section id="about"><div class="wrap about">
-    <span class="eyebrow rv">${c.about.eyebrow}</span>
-    <h2 class="rv">${c.about.h2}</h2>
-    <p class="rv">${c.about.body}</p>
+    <div class="about-text">
+      <span class="eyebrow rv">${c.about.eyebrow}</span>
+      <h2 class="rv">${c.about.h2}</h2>
+      <p class="rv">${c.about.body}</p>
+    </div>
+    <img class="about-photo rv" src="../img/emrique-kurtis.jpg" alt="${c.about.photoAlt}" width="883" height="1104" loading="lazy">
   </div></section>
 
   <section id="contact"><div class="wrap">
