@@ -119,13 +119,21 @@
     return [el, el.offsetWidth, el.offsetHeight];
   }
   // A free spot for a label of size w×h (top-left corner), away from the headline and other ideas
+  // The words themselves (each line of text, not the whole wide column) are off limits, so laptop screens have room too.
+  function blocked() {
+    const H = hero.getBoundingClientRect(), out = [];
+    for (const e of center.children) {
+      const rects = e.matches('h1, p, .eyebrow, label') ? (() => { const r = document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()]; })() : [e.getBoundingClientRect()];
+      for (const q of rects) if (q.width && q.height) out.push([q.left - H.left - 28, q.top - H.top - 22, q.right - H.left + 28, q.bottom - H.top + 22]);
+    }
+    return out;
+  }
   function spot(lw, lh) {
-    const H = hero.getBoundingClientRect(), C = center.getBoundingClientRect();
-    const c0 = C.left - H.left - 24, c1 = C.right - H.left + 24, r0 = C.top - H.top - 64, r1 = C.bottom - H.top + 24;
+    const H = hero.getBoundingClientRect(), no = blocked();
     const others = [...box.querySelectorAll('.idea')].filter((e) => e.dataset.x).map((e) => [+e.dataset.x, +e.dataset.y, +e.dataset.w, +e.dataset.h]);
-    for (let i = 0; i < 40; i++) {
-      const x = rnd(16, H.width - lw - 16), y = rnd(110, Math.max(116, H.height * (small() ? 0.9 : 0.6)) - lh);
-      if (x + lw > c0 && x < c1 && y + lh > r0 && y < r1) continue;
+    for (let i = 0; i < 60; i++) {
+      const x = rnd(16, H.width - lw - 16), y = rnd(110, Math.max(116, H.height * (small() ? 0.9 : 0.62)) - lh);
+      if (no.some(([a, b, c, d]) => x + lw > a && x < c && y + lh + 18 > b && y < d)) continue;
       if (others.some(([ox, oy, ow, oh]) => x < ox + ow + 40 && x + lw + 40 > ox && y < oy + oh + 36 && y + lh + 36 > oy)) continue;
       return [x, y];
     }
