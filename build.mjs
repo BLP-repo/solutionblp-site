@@ -13,7 +13,7 @@ const T = {
     nav: { wall: 'Ideas', work: 'Our work', how: 'How it works', cta: 'Tell us your idea' },
     hero: {
       eyebrow: 'Custom software for Quebec construction, trades and transport businesses',
-      h1: ['We learn exactly how your business runs', 'and <em>make it simpler and more efficient.</em>'],
+      h1: ['We learn exactly how your business runs,', 'then <em>make it simpler and more efficient.</em>'],
       sub: 'By building custom software around the way you already work. It takes care of the repetitive office work, and you just approve.',
       ask: 'What idea would help your business run smoother?',
       placeholder: 'e.g. My guys text their hours and it fills the timesheet',
@@ -78,7 +78,7 @@ const T = {
     nav: { wall: 'Idées', work: 'Réalisations', how: 'Comment ça marche', cta: 'Parlez-nous de votre idée' },
     hero: {
       eyebrow: 'Logiciels sur mesure pour les entreprises de construction, de métiers et de transport au Québec',
-      h1: ['On apprend exactement comment votre entreprise roule,', 'et <em>on la rend plus simple et plus efficace.</em>'],
+      h1: ['On apprend exactement comment votre entreprise roule,', 'puis <em>on la rend plus simple et plus efficace.</em>'],
       sub: 'En bâtissant des logiciels sur mesure autour de votre façon de travailler. Ils s’occupent du travail de bureau répétitif, et vous n’avez qu’à approuver.',
       ask: 'Quelle idée aiderait votre entreprise à rouler plus facilement?',
       placeholder: 'ex. Mes gars textent leurs heures et ça remplit la feuille de temps',
