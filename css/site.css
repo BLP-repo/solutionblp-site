@@ -141,7 +141,7 @@ body.day .scroll{color:var(--muted)}
 .steps h3{font-size:1.4rem;font-weight:600;margin:6px 0 6px}
 .steps p{color:var(--muted);max-width:620px}
 
-.about-row{display:grid;grid-template-columns:340px minmax(0,1fr);gap:56px;align-items:start}
+.about-row{display:grid;grid-template-columns:340px minmax(0,1fr);gap:56px;align-items:center}
 .about-row p{margin-top:0}
 .about-photo{width:100%;height:auto;border-radius:20px;box-shadow:0 18px 50px rgba(10,30,70,.18)}
 @media (max-width:860px){.about-row{grid-template-columns:1fr;gap:24px}.about-photo{max-width:380px}}
