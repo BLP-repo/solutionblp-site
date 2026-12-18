@@ -13,8 +13,8 @@ const T = {
     nav: { wall: 'Ideas', work: 'Our work', how: 'How it works', cta: 'Tell us your idea' },
     hero: {
       eyebrow: 'Custom software for Quebec construction, trades and transport businesses',
-      h1: ['If you feel like there’s a more efficient way to run,', 'there probably is, and we can <em>build it.</em>'],
-      sub: 'Most hours of office work spent every week can be saved with custom software that does the repetitive tasks while you just approve. Tell us what you wish worked differently, and we’ll build it on top of how your business already runs.',
+      h1: ['We learn exactly how your business runs', 'and <em>make it simpler and more efficient.</em>'],
+      sub: 'By building custom software around the way you already work. It takes care of the repetitive office work, and you just approve.',
       ask: 'What idea would help your business run smoother?',
       placeholder: 'e.g. My guys text their hours and it fills the timesheet',
       launch: 'Launch it',
@@ -78,8 +78,8 @@ const T = {
     nav: { wall: 'Idées', work: 'Réalisations', how: 'Comment ça marche', cta: 'Parlez-nous de votre idée' },
     hero: {
       eyebrow: 'Logiciels sur mesure pour les entreprises de construction, de métiers et de transport au Québec',
-      h1: ['Si vous sentez qu’il y a une façon plus efficace de rouler,', 'il y en a probablement une, et on peut la <em>bâtir.</em>'],
-      sub: 'La plupart des heures passées chaque semaine sur le travail de bureau peuvent être sauvées avec un logiciel sur mesure qui fait les tâches répétitives pendant que vous ne faites qu’approuver. Dites-nous ce que vous aimeriez qui marche autrement, et on le bâtit par-dessus la façon dont votre entreprise roule déjà.',
+      h1: ['On apprend exactement comment votre entreprise roule,', 'et <em>on la rend plus simple et plus efficace.</em>'],
+      sub: 'En bâtissant des logiciels sur mesure autour de votre façon de travailler. Ils s’occupent du travail de bureau répétitif, et vous n’avez qu’à approuver.',
       ask: 'Quelle idée aiderait votre entreprise à rouler plus facilement?',
       placeholder: 'ex. Mes gars textent leurs heures et ça remplit la feuille de temps',
       launch: 'Lancez-la',
