@@ -73,18 +73,23 @@
     <span class="eyebrow rv">Ce qu’on a bâti</span>
     <h2 class="rv">Des solutions déjà en marche dans de vraies entreprises.</h2>
     <p class="lead rv">Chacune a commencé par quelqu’un qui s’est questionné sur la façon dont le travail se fait dans son entreprise.</p>
-    <div class="cases">
-      <article class="case rv">
+    <div class="show rv" id="show">
+      <div class="tabs" role="tablist" aria-label="Ce qu’on a bâti">
+        <button class="tab on" role="tab" id="tab-0" aria-controls="pane-0" aria-selected="true" tabindex="0"><b>Presto Polish</b><small>Polissage de métal</small></button>
+        <button class="tab" role="tab" id="tab-1" aria-controls="pane-1" aria-selected="false" tabindex="-1"><b>PM Boss</b><small>Camionnage</small></button>
+        <button class="tab" role="tab" id="tab-2" aria-controls="pane-2" aria-selected="false" tabindex="-1"><b>SOS Maison Ops Center</b><small>Services résidentiels</small></button>
+      </div>
+      <article class="pane on" role="tabpanel" id="pane-0" aria-labelledby="tab-0">
+        <div class="frame"><video src="../img/presto-fr.mp4" poster="../img/presto-fr-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Presto Polish"></video></div>
+        <div class="body"><small class="tag">Polissage de métal</small><p class="q">« Les factures me mangent mes soirées. »</p><h3>Presto Polish</h3><p>La facturation prenait environ cinq heures par semaine dans Excel. Maintenant, les propriétaires envoient une facture de leur téléphone, sur le chantier, en à peu près deux minutes.</p></div>
+      </article>
+      <article class="pane" role="tabpanel" id="pane-1" aria-labelledby="tab-1" hidden>
         <div class="frame"><span class="ph">PM Boss<small>Capture d’écran à venir</small></span></div>
         <div class="body"><small class="tag">Camionnage</small><p class="q">« Je suis l’entretien de mon camion dans un calepin. »</p><h3>PM Boss</h3><p>Maintenant, le chauffeur parle à l’app après chaque job. Elle enregistre le travail, suit le prochain entretien préventif et l’inspection SAAQ, et rédige le rapport.</p><a class="textlink" href="https://pmboss.app" target="_blank" rel="noopener">pmboss.app ↗</a></div>
       </article>
-      <article class="case rv">
+      <article class="pane" role="tabpanel" id="pane-2" aria-labelledby="tab-2" hidden>
         <div class="frame"><img src="../img/sosmaison-dashboard.jpg" alt="SOS Maison Ops Center" loading="lazy"></div>
         <div class="body"><small class="tag">Services résidentiels</small><p class="q">« On paie pour un logiciel qu’on ne peut pas changer. »</p><h3>SOS Maison Ops Center</h3><p>Soumissions, jobs, paiements et clients sont maintenant au même endroit, dans un logiciel qui appartient à l’entreprise, avec des rappels qui partent tout seuls.</p></div>
-      </article>
-      <article class="case rv">
-        <div class="frame"><video src="../img/presto-fr.mp4" poster="../img/presto-fr-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Presto Polish"></video></div>
-        <div class="body"><small class="tag">Polissage de métal</small><p class="q">« Les factures me mangent mes soirées. »</p><h3>Presto Polish</h3><p>La facturation prenait environ cinq heures par semaine dans Excel. Maintenant, les propriétaires envoient une facture de leur téléphone, sur le chantier, en à peu près deux minutes.</p></div>
       </article>
     </div>
     <p class="soon rv">D’autres s’en viennent. On bâtit en ce moment pour quelques autres entreprises de métiers.</p>

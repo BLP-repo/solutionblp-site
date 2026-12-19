@@ -73,18 +73,23 @@
     <span class="eyebrow rv">What we’ve built</span>
     <h2 class="rv">Solutions already running inside real businesses.</h2>
     <p class="lead rv">Each of these started with someone questioning how work gets done in their business.</p>
-    <div class="cases">
-      <article class="case rv">
+    <div class="show rv" id="show">
+      <div class="tabs" role="tablist" aria-label="What we’ve built">
+        <button class="tab on" role="tab" id="tab-0" aria-controls="pane-0" aria-selected="true" tabindex="0"><b>Presto Polish</b><small>Metal finishing</small></button>
+        <button class="tab" role="tab" id="tab-1" aria-controls="pane-1" aria-selected="false" tabindex="-1"><b>PM Boss</b><small>Trucking</small></button>
+        <button class="tab" role="tab" id="tab-2" aria-controls="pane-2" aria-selected="false" tabindex="-1"><b>SOS Maison Ops Center</b><small>Home services</small></button>
+      </div>
+      <article class="pane on" role="tabpanel" id="pane-0" aria-labelledby="tab-0">
+        <div class="frame"><video src="../img/presto-en.mp4" poster="../img/presto-en-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Presto Polish"></video></div>
+        <div class="body"><small class="tag">Metal finishing</small><p class="q">“Invoices eat my evenings.”</p><h3>Presto Polish</h3><p>Invoicing used to take about five hours a week in Excel. Now the owners send an invoice from their phone on the job site in about two minutes.</p></div>
+      </article>
+      <article class="pane" role="tabpanel" id="pane-1" aria-labelledby="tab-1" hidden>
         <div class="frame"><span class="ph">PM Boss<small>Screenshot coming soon</small></span></div>
         <div class="body"><small class="tag">Trucking</small><p class="q">“I keep my truck’s maintenance in a notebook.”</p><h3>PM Boss</h3><p>Now the driver talks to the app after a job. It logs the work, keeps track of the next PM and SAAQ inspection, and writes the report.</p><a class="textlink" href="https://pmboss.app" target="_blank" rel="noopener">pmboss.app ↗</a></div>
       </article>
-      <article class="case rv">
+      <article class="pane" role="tabpanel" id="pane-2" aria-labelledby="tab-2" hidden>
         <div class="frame"><img src="../img/sosmaison-dashboard.jpg" alt="SOS Maison Ops Center" loading="lazy"></div>
         <div class="body"><small class="tag">Home services</small><p class="q">“We pay for software we can’t change.”</p><h3>SOS Maison Ops Center</h3><p>Quotes, jobs, payments and customers now live in one place the company owns, with reminders that go out on their own.</p></div>
-      </article>
-      <article class="case rv">
-        <div class="frame"><video src="../img/presto-en.mp4" poster="../img/presto-en-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Presto Polish"></video></div>
-        <div class="body"><small class="tag">Metal finishing</small><p class="q">“Invoices eat my evenings.”</p><h3>Presto Polish</h3><p>Invoicing used to take about five hours a week in Excel. Now the owners send an invoice from their phone on the job site in about two minutes.</p></div>
       </article>
     </div>
     <p class="soon rv">More on the way. We’re building for a few more trade businesses right now.</p>

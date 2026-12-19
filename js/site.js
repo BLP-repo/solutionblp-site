@@ -212,6 +212,21 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
   document.querySelectorAll('.rv').forEach((el) => io.observe(el));
 
+  // ---- Our work: one case at a time, tabs on top ----
+  const tabs = [...document.querySelectorAll('#show .tab')], panes = [...document.querySelectorAll('#show .pane')];
+  function pick(n, focus) {
+    tabs.forEach((t, i) => { const on = i === n; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+    panes.forEach((p, i) => {
+      const on = i === n, v = p.querySelector('video'); p.hidden = !on; p.classList.toggle('on', on);
+      if (v) { if (on) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }
+    });
+    if (focus) tabs[n].focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(i));
+    t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); } });
+  });
+
   // ---- A thin line through the steps, drawn as you scroll ----
   const steps = $('#steps'), path = $('#thread');
   function drawThread() {
