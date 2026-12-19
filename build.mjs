@@ -38,7 +38,7 @@ const T = {
           body: 'Now the driver talks to the app after a job. It logs the work, keeps track of the next PM and SAAQ inspection, and writes the report.' },
         { tag: 'Home services', name: 'SOS Maison Ops Center', img: 'sosmaison-dashboard.jpg', quote: '“We pay for software we can’t change.”',
           body: 'Quotes, jobs, payments and customers now live in one place the company owns, with reminders that go out on their own.' },
-        { tag: 'Metal finishing', name: 'Presto Polish', img: '', quote: '“Invoices eat my evenings.”',
+        { tag: 'Metal finishing', name: 'Presto Polish', img: '', video: 'presto-en', quote: '“Invoices eat my evenings.”',
           body: 'Invoicing used to take about five hours a week in Excel. Now the owners send an invoice from their phone on the job site in about two minutes.' },
       ],
       soon: 'More on the way. We’re building for a few more trade businesses right now.',
@@ -104,7 +104,7 @@ const T = {
           body: 'Maintenant, le chauffeur parle à l’app après chaque job. Elle enregistre le travail, suit le prochain entretien préventif et l’inspection SAAQ, et rédige le rapport.' },
         { tag: 'Services résidentiels', name: 'SOS Maison Ops Center', img: 'sosmaison-dashboard.jpg', quote: '« On paie pour un logiciel qu’on ne peut pas changer. »',
           body: 'Soumissions, jobs, paiements et clients sont maintenant au même endroit, dans un logiciel qui appartient à l’entreprise, avec des rappels qui partent tout seuls.' },
-        { tag: 'Polissage de métal', name: 'Presto Polish', img: '', quote: '« Les factures me mangent mes soirées. »',
+        { tag: 'Polissage de métal', name: 'Presto Polish', img: '', video: 'presto-fr', quote: '« Les factures me mangent mes soirées. »',
           body: 'La facturation prenait environ cinq heures par semaine dans Excel. Maintenant, les propriétaires envoient une facture de leur téléphone, sur le chantier, en à peu près deux minutes.' },
       ],
       soon: 'D’autres s’en viennent. On bâtit en ce moment pour quelques autres entreprises de métiers.',
@@ -224,7 +224,7 @@ const page = (c) => {
     <p class="lead rv">${c.work.lead}</p>
     <div class="cases">
       ${c.work.cases.map((k, i) => `<article class="case rv">
-        <div class="frame">${k.img ? `<img src="../img/${k.img}" alt="${k.name}" loading="lazy">` : `<span class="ph">${k.name}<small>${c.work.shot}</small></span>`}</div>
+        <div class="frame">${k.video ? `<video src="../img/${k.video}.mp4" poster="../img/${k.video}-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${k.name}"></video>` : k.img ? `<img src="../img/${k.img}" alt="${k.name}" loading="lazy">` : `<span class="ph">${k.name}<small>${c.work.shot}</small></span>`}</div>
         <div class="body"><small class="tag">${k.tag}</small><p class="q">${k.quote}</p><h3>${k.name}</h3><p>${k.body}</p>${k.link ? `<a class="textlink" href="${k.link}" target="_blank" rel="noopener">${k.linkLabel} ↗</a>` : ''}</div>
       </article>`).join('\n      ')}
     </div>
